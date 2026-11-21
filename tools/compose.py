@@ -62,6 +62,7 @@ def main() -> int:
         tb.frame_camera(cam, bounds, yaw_deg=35.0)
         cam.data.ortho_scale *= 1.0
         tb.render(out / f"{name}.png")
+        tb.thumbnail(out / f"{name}.png", out / f"{name}.webp", 1280, 720)
         print(f"scene {name}: {len(placements)} placements, {len(cache)} distinct meshes")
     return 0
 

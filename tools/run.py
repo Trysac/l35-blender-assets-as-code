@@ -102,6 +102,9 @@ def main() -> int:
                 prev = out / "previews" / f"{vid}.png"
                 tb.render(prev)
                 files[prev.relative_to(out).as_posix()] = sha256(prev)
+                thumb = out / "thumbs" / f"{vid}.webp"
+                tb.thumbnail(prev, thumb)
+                files[thumb.relative_to(out).as_posix()] = sha256(thumb)
                 if a["turntable"]:
                     bpy_scene_turntable(cam, lods[0], out / "previews" / f"{vid}_turn", objs[0])
             (x0, y0, z0), (x1, y1, z1) = lods[0].bounds()

@@ -183,6 +183,17 @@ def remove(objs) -> None:
                 bpy.data.meshes.remove(data)
 
 
+def thumbnail(src: Path, dst: Path, size: int = 256, height: int | None = None) -> None:
+    """WebP thumbnail of a preview for the gallery (Blender writes WebP natively)."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    img = bpy.data.images.load(str(src))
+    img.scale(size, height or size)
+    img.filepath_raw = str(dst)
+    img.file_format = "WEBP"
+    img.save()
+    bpy.data.images.remove(img)
+
+
 def blender_version() -> str:
     return bpy.app.version_string
 
