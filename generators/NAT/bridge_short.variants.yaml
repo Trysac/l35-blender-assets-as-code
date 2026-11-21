@@ -1,0 +1,19 @@
+{
+ "a": {
+  "seed": 211,
+  "params": {}
+ },
+ "b": {
+  "seed": 212,
+  "params": {
+   "rails": 0,
+   "planks": 8
+  }
+ },
+ "c": {
+  "seed": 213,
+  "params": {
+   "planks": 14
+  }
+ }
+}

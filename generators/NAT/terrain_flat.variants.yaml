@@ -1,0 +1,18 @@
+{
+ "a": {
+  "seed": 161,
+  "params": {}
+ },
+ "b": {
+  "seed": 162,
+  "params": {
+   "bumpiness": 0.0
+  }
+ },
+ "c": {
+  "seed": 163,
+  "params": {
+   "bumpiness": 0.06
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "a": {
+  "seed": 151,
+  "params": {}
+ },
+ "b": {
+  "seed": 152,
+  "params": {
+   "radius_m": 0.5,
+   "pebbles": 1
+  }
+ },
+ "c": {
+  "seed": 153,
+  "params": {
+   "radius_m": 1.15,
+   "pebbles": 5
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "a": {
+  "seed": 181,
+  "params": {}
+ },
+ "b": {
+  "seed": 182,
+  "params": {
+   "drop_start": 0.8
+  }
+ },
+ "c": {
+  "seed": 183,
+  "params": {
+   "drop_start": 1.5
+  }
+ }
+}

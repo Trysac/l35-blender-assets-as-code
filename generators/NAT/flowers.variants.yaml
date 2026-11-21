@@ -1,0 +1,20 @@
+{
+ "a": {
+  "seed": 111,
+  "params": {}
+ },
+ "b": {
+  "seed": 112,
+  "params": {
+   "count": 4,
+   "spread_m": 0.2
+  }
+ },
+ "c": {
+  "seed": 113,
+  "params": {
+   "count": 10,
+   "spread_m": 0.5
+  }
+ }
+}

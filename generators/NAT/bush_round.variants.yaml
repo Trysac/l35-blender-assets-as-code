@@ -1,0 +1,20 @@
+{
+ "a": {
+  "seed": 31,
+  "params": {}
+ },
+ "b": {
+  "seed": 32,
+  "params": {
+   "radius_m": 0.5,
+   "lobes": 3
+  }
+ },
+ "c": {
+  "seed": 33,
+  "params": {
+   "radius_m": 1.0,
+   "lobes": 6
+  }
+ }
+}

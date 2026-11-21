@@ -90,15 +90,24 @@ def closed_parts(m: Mesh, allow_open: bool) -> list[str]:
     return problems
 
 
+def base_centre(m: Mesh, band: float = 0.03) -> tuple[float, float]:
+    """Centre of the bounding box of the vertices touching the ground (lowest `band` metres)."""
+    z0 = min(v[2] for v in m.verts)
+    pts = [v for v in m.verts if v[2] <= z0 + band]
+    xs, ys = [v[0] for v in pts], [v[1] for v in pts]
+    return ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+
+
 def pivot(m: Mesh, meta: AssetMeta) -> list[str]:
+    """Props: base at z=0 and pivot at the centre of the ground contact. Modules: corner pivot."""
     (x0, y0, z0), (x1, y1, z1) = m.bounds()
     if abs(z0) > 0.002:
         return [f"base is at z={z0:.4f}, expected 0 (pivot at the base)"]
     if meta.kind == "prop":
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        cx, cy = base_centre(m)
         span = max(x1 - x0, y1 - y0, 0.01)
-        if abs(cx) > 0.12 * span + 0.01 or abs(cy) > 0.12 * span + 0.01:
-            return [f"prop not centred on the pivot (centre {cx:.3f}, {cy:.3f})"]
+        if abs(cx) > 0.08 * span + 0.01 or abs(cy) > 0.08 * span + 0.01:
+            return [f"prop pivot is not at the centre of its base (base centre {cx:.3f}, {cy:.3f})"]
     else:
         if abs(x0) > GRID_TOL or abs(y0) > GRID_TOL:
             return [f"module pivot must be the corner (min x,y = {x0:.4f}, {y0:.4f})"]

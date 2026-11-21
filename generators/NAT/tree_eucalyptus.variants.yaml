@@ -1,0 +1,20 @@
+{
+ "a": {
+  "seed": 11,
+  "params": {}
+ },
+ "b": {
+  "seed": 12,
+  "params": {
+   "height_m": 7.0,
+   "lean_deg": 8.0
+  }
+ },
+ "c": {
+  "seed": 13,
+  "params": {
+   "height_m": 11.0,
+   "clusters": 5
+  }
+ }
+}

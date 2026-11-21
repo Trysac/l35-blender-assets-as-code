@@ -1,0 +1,19 @@
+{
+ "a": {
+  "seed": 81,
+  "params": {}
+ },
+ "b": {
+  "seed": 82,
+  "params": {
+   "size_m": 1.4,
+   "moss": 0
+  }
+ },
+ "c": {
+  "seed": 83,
+  "params": {
+   "size_m": 2.4
+  }
+ }
+}

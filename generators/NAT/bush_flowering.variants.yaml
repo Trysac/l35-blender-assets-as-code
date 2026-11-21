@@ -1,0 +1,21 @@
+{
+ "a": {
+  "seed": 51,
+  "params": {}
+ },
+ "b": {
+  "seed": 52,
+  "params": {
+   "colour": 1,
+   "flowers": 6
+  }
+ },
+ "c": {
+  "seed": 53,
+  "params": {
+   "colour": 2,
+   "radius_m": 0.8,
+   "flowers": 13
+  }
+ }
+}

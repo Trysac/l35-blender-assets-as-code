@@ -1,0 +1,22 @@
+{
+ "a": {
+  "seed": 131,
+  "params": {}
+ },
+ "b": {
+  "seed": 132,
+  "params": {
+   "radius_m": 0.22,
+   "height_m": 0.3,
+   "roots": 3
+  }
+ },
+ "c": {
+  "seed": 133,
+  "params": {
+   "radius_m": 0.42,
+   "height_m": 0.65,
+   "roots": 5
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "a": {
+  "seed": 21,
+  "params": {}
+ },
+ "b": {
+  "seed": 22,
+  "params": {
+   "stems": 2,
+   "height_m": 3.5
+  }
+ },
+ "c": {
+  "seed": 23,
+  "params": {
+   "stems": 4,
+   "canopy_w": 1.25
+  }
+ }
+}
