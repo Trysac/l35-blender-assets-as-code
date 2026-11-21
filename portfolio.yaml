@@ -26,6 +26,13 @@ outcomes:
 evidence:
   - { kind: eval, source: evidence/2026-11-21/eval-summary.json, date: '2026-11-21' }
   - { kind: lighthouse, source: evidence/2026-11-21/lighthouse-gallery.json, date: '2026-11-21' }
+media:
+  cover: docs/img/gallery-light.png
+  gallery:
+    - docs/img/gallery-dark.png
+    - docs/img/scene-town.webp
+    - docs/img/gallery-mobile-light.png
+    - docs/img/gallery-mobile-dark.png
 highlights: [assets-as-code, determinism, gltf, engine-integration]
 learnings:
   - Building geometry in pure Python made 3D assets testable and hashable without Blender.
