@@ -12,6 +12,7 @@ from .meta import AssetMeta
 
 EPS_AREA = 1e-7  # m²
 GRID_TOL = 0.0005  # 0.5 mm (R5 §5)
+PLANAR_TOL = 0.0001  # 0.1 mm: n-gons must be flat
 
 
 def _sub(a, b):
@@ -48,6 +49,20 @@ def degenerate_faces(m: Mesh) -> list[str]:
         n = face_normal(m, f.verts)
         if math.sqrt(n[0] ** 2 + n[1] ** 2 + n[2] ** 2) / 2 < EPS_AREA:
             bad.append(f"face {k} has zero area")
+            continue
+        v = f.verts
+        p0 = m.verts[v[0]]
+        for t in range(1, len(v) - 1):  # the fan triangles an exporter writes (code review CR-4)
+            c = _cross(_sub(m.verts[v[t]], p0), _sub(m.verts[v[t + 1]], p0))
+            if math.sqrt(c[0] ** 2 + c[1] ** 2 + c[2] ** 2) / 2 < EPS_AREA:
+                bad.append(f"face {k} triangulates into a zero-area triangle")
+                break
+        if len(v) > 3:
+            u = unit_normal(m, v)
+            d0 = sum(u[i] * p0[i] for i in range(3))
+            off = max(abs(sum(u[i] * m.verts[j][i] for i in range(3)) - d0) for j in v)
+            if off > PLANAR_TOL:
+                bad.append(f"face {k} is not planar ({off * 1000:.2f} mm)")
     return bad
 
 
@@ -79,16 +94,38 @@ def closed_parts(m: Mesh, allow_open: bool) -> list[str]:
             if c != 1 or edges.get((b, a), 0) != 1:
                 problems.append(f"part '{part.name}' is not watertight/consistent at edge {a}-{b}")
                 break
-        vol = 0.0
-        for f in faces:
-            v = f.verts
-            p0 = m.verts[v[0]]
-            for k in range(1, len(v) - 1):
-                p1, p2 = m.verts[v[k]], m.verts[v[k + 1]]
-                vol += (p0[0] * (p1[1] * p2[2] - p1[2] * p2[1]) - p0[1] * (p1[0] * p2[2] - p1[2] * p2[0]) + p0[2] * (p1[0] * p2[1] - p1[1] * p2[0])) / 6
-        if vol <= 0:
-            problems.append(f"part '{part.name}' has inward normals (volume {vol:.6f})")
+        for shell in _shells(faces):  # per connected shell: an inverted inner shell fails (CR-4)
+            vol = 0.0
+            for f in shell:
+                v = f.verts
+                p0 = m.verts[v[0]]
+                for k in range(1, len(v) - 1):
+                    p1, p2 = m.verts[v[k]], m.verts[v[k + 1]]
+                    vol += (p0[0] * (p1[1] * p2[2] - p1[2] * p2[1]) - p0[1] * (p1[0] * p2[2] - p1[2] * p2[0]) + p0[2] * (p1[0] * p2[1] - p1[1] * p2[0])) / 6
+            if vol <= 0:
+                problems.append(f"part '{part.name}' has inward normals (volume {vol:.6f})")
+                break
     return problems
+
+
+def _shells(faces: list) -> list[list]:
+    """Groups faces into connected shells (faces sharing a vertex), in first-face order."""
+    parent: dict[int, int] = {}
+
+    def find(a: int) -> int:
+        while parent.setdefault(a, a) != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    for f in faces:
+        r = find(f.verts[0])
+        for i in f.verts[1:]:
+            parent[find(i)] = r
+    groups: dict[int, list] = {}
+    for f in faces:
+        groups.setdefault(find(f.verts[0]), []).append(f)
+    return list(groups.values())
 
 
 def base_centre(m: Mesh, band: float = 0.03) -> tuple[float, float]:
@@ -99,17 +136,20 @@ def base_centre(m: Mesh, band: float = 0.03) -> tuple[float, float]:
     return ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
 
 
-def pivot(m: Mesh, meta: AssetMeta) -> list[str]:
-    """Props: base at z=0 and pivot at the centre of the ground contact. Modules: corner pivot."""
+def pivot(m: Mesh, meta: AssetMeta, lod: int = 0) -> list[str]:
+    """Props: base at z=0 and pivot at the centre of the ground contact. Modules: corner pivot.
+
+    Lower LODs of a prop keep the XY anchor of LOD0 (registry replays it), so only the base height
+    is checked there: dropping a small part legitimately moves the contact centre."""
     (x0, y0, z0), (x1, y1, z1) = m.bounds()
     if abs(z0) > 0.002:
         return [f"base is at z={z0:.4f}, expected 0 (pivot at the base)"]
-    if meta.kind == "prop":
+    if meta.kind == "prop" and lod == 0:
         cx, cy = base_centre(m)
         span = max(x1 - x0, y1 - y0, 0.01)
         if abs(cx) > 0.08 * span + 0.01 or abs(cy) > 0.08 * span + 0.01:
             return [f"prop pivot is not at the centre of its base (base centre {cx:.3f}, {cy:.3f})"]
-    else:
+    elif meta.kind != "prop":
         if abs(x0) > GRID_TOL or abs(y0) > GRID_TOL:
             return [f"module pivot must be the corner (min x,y = {x0:.4f}, {y0:.4f})"]
     return []
@@ -145,3 +185,16 @@ def all_checks(m: Mesh, meta: AssetMeta) -> list[str]:
         + grid_fit(m, meta)
         + budget(m.tris(), meta.budget[0], "LOD0")
     )
+
+
+def lod_checks(m: Mesh, meta: AssetMeta, lod: int) -> list[str]:
+    """Checks of a lower LOD (code review CR-3): same as LOD0 except the prop contact centre."""
+    found = (
+        degenerate_faces(m)
+        + loose_vertices(m)
+        + closed_parts(m, meta.open_parts_ok)
+        + pivot(m, meta, lod)
+        + grid_fit(m, meta)
+        + budget(m.tris(), meta.budget[lod], f"LOD{lod}")
+    )
+    return [f"LOD{lod}: {p}" for p in found]

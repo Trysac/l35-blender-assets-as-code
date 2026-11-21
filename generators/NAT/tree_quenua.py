@@ -30,6 +30,6 @@ def build(p: P, seed: int, ctx) -> Mesh:
         tops.append(top)
     r = p.height_m * 0.5 * p.canopy_w
     n = ctx.detail(5, 3, 2)
-    lobes(m, rng, (0.0, 0.0, p.height_m * 0.78), r, n, ["quenua_leaf", "leaf_dark"], detail=ctx.detail(1, 0, 0), squash=0.5)
+    lobes(m, rng, (0.0, 0.0, p.height_m * 0.78), r, 5, ["quenua_leaf", "leaf_dark"], detail=ctx.detail(1, 0, 0), squash=0.5, emit=n)
     ground_base(m)
     return m

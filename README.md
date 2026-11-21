@@ -58,7 +58,7 @@ files.
 | Khronos glTF validator | 286 files, 0 errors, 0 warnings, 0 infos | `make validate` |
 | Real engine import (Godot 4.7.2, headless) | 192 models + 3 scenes, 0 errors | `make godot` |
 | Determinism (two clean builds) | identical geometry hashes and glb bytes | `evidence/*/determinism.json` |
-| Tests | 226 pytest (98 % of `tk_assets`) + 3 vitest + 4 Playwright (axe WCAG 2.2 AA) | `devlog/ci.jsonl` |
+| Tests | 230 pytest (99 % of `tk_assets`) + 3 vitest + 4 Playwright (axe WCAG 2.2 AA) | `devlog/ci.jsonl` |
 | Full build (192 variants, exports, previews) | ≈ 36 s on a 4-core laptop CPU, no GPU | `devlog/ci.jsonl` |
 | Pack size | 4.9 MB of glb zipped (budget 25 MB) | `make validate` |
 <!-- metrics:end -->

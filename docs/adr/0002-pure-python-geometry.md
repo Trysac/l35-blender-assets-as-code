@@ -17,7 +17,7 @@ the same stream, so they keep the layout, stay watertight and keep clean UVs; a 
 if it removes at least 40 % of the triangles (R5 §4 rule).
 
 ## Consequences
-- The 226 tests run in about 4 s without Blender; hashes are equal in CPython 3.14 and in the
+- The 230 tests run in about 4 s without Blender; hashes are equal in CPython 3.14 and in the
   Python 3.11 bundled with Blender.
 - Generators cannot use Geometry Nodes or `bmesh` operators; the primitive library covers the
   low-poly style (box, prism, lathe, extrude, blob, heightfield...).

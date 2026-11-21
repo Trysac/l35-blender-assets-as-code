@@ -55,8 +55,8 @@ class Palette:
         """UV (Blender/glTF convention, v up) of a swatch at a tone row."""
         k = self.index(name)
         col, row = k % GRID, k // GRID
-        px = col * CELL + CELL / 2
-        py = row * CELL + TONE_ROWS[tone]
+        px = col * CELL + CELL / 2 + 0.5  # texel centres, so NEAREST picks the same texel everywhere (CR-8)
+        py = row * CELL + TONE_ROWS[tone] + 0.5
         return (px / SIZE, 1.0 - py / SIZE)
 
     def rgb(self, name: str, tone: str = "side") -> tuple[int, int, int]:

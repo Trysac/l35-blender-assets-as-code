@@ -17,6 +17,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 GD = """extends SceneTree
 
 func _init():
@@ -66,8 +67,10 @@ def main() -> int:
     if not exe:
         print("godot not found: node tools/bootstrap.mjs godot")
         return 2
-    zips = sorted((ROOT / "dist" / "release").glob("*_godot.zip"))
-    if not zips:
+    from tk_assets import __version__  # noqa: PLC0415
+
+    zips = [ROOT / "dist" / "release" / f"TrysacLowPolySampler_{__version__}_godot.zip"]  # CR-10
+    if not zips[0].exists():
         print("no Godot release zip: run tools/release.py")
         return 2
     proj = ROOT / "dist" / "godot-smoke"

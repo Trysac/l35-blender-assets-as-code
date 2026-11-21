@@ -43,7 +43,7 @@ function step(name, fn) {
   return res.ok;
 }
 
-const blenderRun = (script, args) => sh(blender, ["-b", "--factory-startup", "--python-exit-code", "1", "-P", join(root, "tools", script), "--", ...args], { capture: true });
+const blenderRun = (script, args) => sh(blender, ["-b", "--factory-startup", "--offline-mode", "--python-exit-code", "1", "-P", join(root, "tools", script), "--", ...args], { capture: true });
 
 const steps = {
   ruff: () => {
@@ -231,7 +231,16 @@ const targets = {
       writeFileSync(join(evidenceDir, "determinism.json"), JSON.stringify({ variants: ids.length, geometry_mismatches: geo, glb_byte_mismatches: bytes }, null, 1) + "\n");
       return { ok: geo === 0 && bytes === 0, detail: `${ids.length} variants built twice: ${geo} geometry and ${bytes} glb byte mismatches` };
     });
-    run(["compose", "validate", "release", "godot"]);
+    run(["compose", "validate", "release"]);
+    step("release-repro", () => {
+      // Packing the same dist twice must give the same zip bytes (code review CR-5).
+      const sums = () => readFileSync(join(root, "dist", "release", "SHA256SUMS.txt"), "utf8");
+      const a = sums();
+      const r = sh(py, [join(root, "tools", "release.py")], { capture: true });
+      const same = r.code === 0 && sums() === a;
+      return { ok: same, detail: same ? "release zips byte-identical when packed twice" : "release zips differ between two packs" };
+    });
+    run(["godot"]);
     return record("eval", t0);
   },
   report() { return sh("node", ["scripts/devlog-report.mjs"]).code; },

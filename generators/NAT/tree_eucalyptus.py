@@ -29,6 +29,6 @@ def build(p: P, seed: int, ctx) -> Mesh:
         b1 = (b0[0] + math.cos(a) * p.height_m * 0.16, math.sin(a) * p.height_m * 0.16, z + p.height_m * 0.14)
         cyl(m, b0, b1, p.height_m * 0.012, 4, "eucalyptus_bark", r1=p.height_m * 0.007, name=f"branch{k}")
     n = ctx.detail(p.clusters, max(2, p.clusters - 1), 2)
-    lobes(m, rng, (top[0], 0.0, p.height_m * 0.78), p.height_m * 0.26, n, ["eucalyptus_leaf", "leaf_mid"], detail=ctx.detail(1, 0, 0), squash=1.25)
+    lobes(m, rng, (top[0], 0.0, p.height_m * 0.78), p.height_m * 0.26, p.clusters, ["eucalyptus_leaf", "leaf_mid"], detail=ctx.detail(1, 0, 0), squash=1.25, emit=n)
     ground_base(m)
     return m

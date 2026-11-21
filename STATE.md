@@ -9,6 +9,7 @@ Phase: F6 — v1.0.0 built and validated; waiting on Miguel for style review, en
 - Unity 6 URP and UE 5.8 import on the engine runner (since 2026-11-21; ref odd/tasks/b4-engines.md T3, T4)
 - Cloudflare token + domain to deploy the gallery (since 2026-11-21; ref odd/tasks/b4-engines.md T6)
 - Repository visibility and store listings (itch.io, Fab, Asset Store) (since 2026-11-21; ref odd/tasks/b5-release.md T7)
+- Latest stable Blender run, Resonar release payload, Unreal Data Asset template (since 2026-11-21; ref odd/tasks/b5-release.md T8, T10; b4-engines.md T7)
 
 ## Blocked
 none

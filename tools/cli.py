@@ -4,6 +4,8 @@
   python tools/cli.py hashes                 # recompute tests/hashes.json (commit it on purpose)
   python tools/cli.py check                  # geometry checks of every variant (no Blender)
   python tools/cli.py build [ID] [--variant V] [--turntable]   # Blender: LODs, glb/fbx, previews, manifest
+  python tools/cli.py export [ID]            # Blender: glb/fbx + manifest, no previews (R5 §5 `export`)
+  python tools/cli.py preview ID [--turntable]  # Blender: previews/thumbnails of one asset (R5 §5 `preview`)
   python tools/cli.py validate               # glTF structure + UVs + manifest + Khronos gltf-validator
   python tools/cli.py compose                # Blender: sample scenes from L34 layouts
   python tools/cli.py release                # zips per engine in dist/release
@@ -37,7 +39,7 @@ def blender() -> str:
 
 
 def run_blender(script: str, args: list[str]) -> int:
-    cmd = [blender(), "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(ROOT / "tools" / script), "--", *args]
+    cmd = [blender(), "-b", "--factory-startup", "--offline-mode", "--python-exit-code", "1", "-P", str(ROOT / "tools" / script), "--", *args]
     return subprocess.run(cmd, check=False).returncode
 
 
@@ -60,7 +62,7 @@ def cmd_check() -> int:
             lods = a.lods(v)
             problems = checks.all_checks(lods[0], a.meta)
             for k, m in enumerate(lods[1:], start=1):
-                problems += checks.closed_parts(m, a.meta.open_parts_ok) + checks.budget(m.tris(), a.meta.budget[k], f"LOD{k}")
+                problems += checks.lod_checks(m, a.meta, k)
             if problems:
                 bad += 1
                 print(f"FAIL {a.id}/{v.name}: {'; '.join(problems[:4])}")
@@ -79,6 +81,13 @@ def main(argv: list[str]) -> int:
         return cmd_check()
     if cmd == "build":
         return run_blender("run.py", ["build-all", *rest] if not rest or rest[0].startswith("-") else ["build", *rest])
+    if cmd == "export":
+        return run_blender("run.py", ["build-all", "--no-previews", *rest] if not rest or rest[0].startswith("-") else ["build", *rest, "--no-previews"])
+    if cmd == "preview":
+        if not rest or rest[0].startswith("-"):
+            print("preview needs an asset id, e.g. `preview NAT_tree_pine`", file=sys.stderr)
+            return 2
+        return run_blender("run.py", ["build", *rest])
     if cmd == "validate":
         return subprocess.run([sys.executable, str(ROOT / "tools" / "validate.py"), *rest], check=False).returncode
     if cmd == "compose":

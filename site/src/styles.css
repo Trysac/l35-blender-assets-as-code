@@ -72,3 +72,7 @@ dt { color: var(--muted); }
 dd { margin: 0; overflow-wrap: anywhere; }
 .foot { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 16px; border-top: 1px solid var(--border); }
 [hidden] { display: none !important; }
+/* Reserve space for the controls rendered by script (no layout shift). */
+.scene-tabs, .filters [role=group] { min-height: 40px; }
+.bar h2 { min-height: 1.6em; }
+.cover img { background: #d9d4c9; }

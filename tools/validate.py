@@ -6,7 +6,7 @@
 - every .glb: glTF 2.0 binary, one mesh, Y-up, no cameras/lights/animations, one material with the
   palette texture sampled NEAREST, every TEXCOORD_0 inside the interior of one palette cell (no
   bleeding), triangle count equal to the manifest, height equal to the manifest bounds;
-- pack size budget (zip of glb + atlas <= 25 MB);
+- pack size budget (zip of the LOD0 and LOD glb files <= 25 MB);
 - Khronos gltf-validator (node tools/gltf-validate.mjs) with 0 errors and 0 warnings.
 
   python tools/validate.py [--dist dist] [--no-khronos]
@@ -86,8 +86,9 @@ def check_glb(path: Path, tris_expected: int, height_expected: float) -> list[st
         if tex is None:
             problems.append("material has no base colour texture (palette atlas)")
         else:
-            sampler = gltf["samplers"][gltf["textures"][tex["index"]].get("sampler", 0)] if gltf.get("samplers") else {}
-            if sampler.get("magFilter") != NEAREST:
+            sidx = gltf["textures"][tex["index"]].get("sampler")
+            sampler = gltf["samplers"][sidx] if sidx is not None and gltf.get("samplers") else {}
+            if sampler.get("magFilter") != NEAREST:  # no sampler = implementation-defined (CR-9)
                 problems.append("palette texture is not sampled NEAREST")
     tris = 0
     ymin, ymax = float("inf"), float("-inf")
@@ -99,6 +100,10 @@ def check_glb(path: Path, tris_expected: int, height_expected: float) -> list[st
         ymin, ymax = min(ymin, pos["min"][1]), max(ymax, pos["max"][1])
         if "TEXCOORD_0" not in prim["attributes"]:
             problems.append("no TEXCOORD_0")
+            continue
+        uv_acc = gltf["accessors"][prim["attributes"]["TEXCOORD_0"]]
+        if uv_acc.get("normalized") or "sparse" in uv_acc or uv_acc.get("componentType") != 5126:
+            problems.append("TEXCOORD_0 is not a plain float accessor")
             continue
         for u, v in accessor(gltf, binary, prim["attributes"]["TEXCOORD_0"]):
             # glTF stores v flipped (origin top-left): convert back to the Blender convention.

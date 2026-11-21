@@ -17,7 +17,7 @@ META = AssetMeta(id="NAT_bush_round", kit="NAT", kind="prop", size="medium", tag
 def build(p: P, seed: int, ctx) -> Mesh:
     rng = ctx.rng(seed)
     m = Mesh()
-    lobes(m, rng, (0.0, 0.0, p.radius_m * 0.9), p.radius_m, ctx.detail(p.lobes, max(2, p.lobes - 2), 1), ["leaf_mid", "leaf_dark", "leaf_light"], detail=ctx.detail(1, 0, 0), squash=0.75)
+    lobes(m, rng, (0.0, 0.0, p.radius_m * 0.9), p.radius_m, p.lobes, ["leaf_mid", "leaf_dark", "leaf_light"], detail=ctx.detail(1, 0, 0), squash=0.75, emit=ctx.detail(p.lobes, max(2, p.lobes - 2), 1))
     ground_base(m)
     centre_base(m)
     return m

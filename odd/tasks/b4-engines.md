@@ -18,3 +18,4 @@ Runner: `node tools/task.mjs release`
 | T4 | UE 5.8 import verification | S2 | user | needs-miguel (engine runner, handoff item 7) | |
 | T5 | Unitypackage and Fab packaging | S1 | user | needs-miguel (requires Unity/UE on the runner) | |
 | T6 | Gallery deploy on Cloudflare Pages | S1 | user | needs-miguel (token + domain, handoff item 8) | |
+| T7 | Unreal per-kit Data Asset template (u801) | S1 | user | needs-miguel (UE 5.8 on the runner, handoff item 12) | |

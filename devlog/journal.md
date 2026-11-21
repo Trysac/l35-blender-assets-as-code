@@ -21,3 +21,10 @@
 - 01:31 Real engine check: Godot 4.7.2 (official zip, SHA-512) imports the Godot package headless,
   192 models and 3 scenes, 0 errors. Unity and Unreal importers written, not yet run.
 - 01:35 Gallery (Vite + `<model-viewer>` loaded on demand), Playwright + axe green in light and dark.
+- 01:45–02:00 Three independent read-only reviews (code, security, architecture). The code review
+  found that two LODs moved the body of the asset (CR-1, CR-2): the registry now replays the LOD0
+  centring on lower LODs and blobs draw from child streams; every LOD runs every check. Release
+  zips come from `HEAD`, refuse unchecked variants and are packed twice in `make eval`; wrangler
+  pinned; Blender runs with `--offline-mode`. Lighthouse CLS fixed (100/100/100/100). Resolutions
+  in `docs/reviews/`, deviations in ADR-0013, new needs-miguel rows (latest Blender, Resonar
+  payload, Unreal Data Asset).

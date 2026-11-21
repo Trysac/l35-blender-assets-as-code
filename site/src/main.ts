@@ -9,7 +9,10 @@ const filter: Filter = { kit: "all", kind: "all", q: "" };
 // ------------------------------------------------------------------ theme
 const THEMES = ["system", "light", "dark"] as const;
 let theme: (typeof THEMES)[number] = "system";
-try { theme = (localStorage.getItem("tk-theme") as typeof theme) ?? "system"; } catch { /* private mode */ }
+try {
+  const saved = localStorage.getItem("tk-theme");
+  theme = THEMES.find((t) => t === saved) ?? "system";
+} catch { /* private mode */ }
 function applyTheme() {
   if (theme === "system") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;

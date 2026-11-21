@@ -110,3 +110,23 @@ def test_xf_rotation_is_right_handed():
     assert math.isclose(q[2], 1)
     r = Xf(rot=(0, 90, 0)).apply((0, 0, 1))
     assert math.isclose(r[0], 1)
+
+
+def test_inner_inverted_shell_non_planar_and_sliver_faces_are_detected():
+    """Code review CR-4: classes the first version of the checks let through."""
+    m = Mesh()
+    m.box((2, 2, 2), "stone_mid")
+    inner = m.box((1, 1, 1), "stone_mid", Xf(at=(0, 0, 0.5)))
+    for f in m.faces:
+        if f.part == inner:
+            f.verts, f.part = tuple(reversed(f.verts)), 0
+    assert any("inward" in p for p in checks.closed_parts(m, False))
+    b = Mesh()
+    b.box((1, 1, 1), "stone_mid")
+    top = max(range(len(b.verts)), key=lambda i: (b.verts[i][2], b.verts[i][0], b.verts[i][1]))
+    x, y, z = b.verts[top]
+    b.verts[top] = (x, y, z + 0.4)
+    assert any("not planar" in p for p in checks.degenerate_faces(b))
+    s = Mesh()
+    s.prism(0.5, 1.0, 6, "stone_mid", top_scale=1e-9)
+    assert any("zero-area" in p or "zero area" in p for p in checks.degenerate_faces(s))

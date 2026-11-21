@@ -24,3 +24,8 @@
 8. Cloudflare token + `PORTFOLIO_DOMAIN`, then `node tools/task.mjs deploy` (subdomain `lowpoly`,
    [ADR-0009](../adr/0009-gallery-hosting.md)).
 9. Publishing: itch.io / Fab / Asset Store listings with the zips and `SHA256SUMS.txt`.
+10. **Latest stable Blender** (R5 §7): on the runner, `BLENDER=<path to latest> node tools/task.mjs eval`
+    and compare `tests/hashes.json` (geometry must match; glb bytes may differ by exporter version).
+11. **Resonar `project-release.v1`**: confirm the payload fields for this pack (version, zips,
+    `SHA256SUMS.txt`, gallery URL) once publishing is decided.
+12. **Unreal Data Asset template (u801)**: create one Data Asset per kit in UE 5.8 after item 7.

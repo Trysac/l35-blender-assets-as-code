@@ -7,6 +7,7 @@
 | Next | Second build on the latest stable Blender (R5 §7) and hashes compared with 4.5 LTS |
 | Next | Gable ends and slope roofs in the town composition; road and river modules |
 | Later | Wind-ready foliage cards, more kits from the paid line (private) |
+| Later | Gallery tag chips (review AR-13); optional bevel on prisms (ADR-0013) |
 
 ## Portability
 Pure-Python geometry works in any Python 3.11+; only export and render need Blender. Outputs are

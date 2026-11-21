@@ -2,9 +2,36 @@
 
 from __future__ import annotations
 
+import contextvars
 import math
 
 from .mesh import Mesh, Xf
+
+# Pivot anchoring across LODs (code review CR-1). While LOD0 is built, every XY centring translation
+# (centre_base, centre_xy) is recorded; lower LODs replay the same translations in the
+# same order, so dropping a small part or using fewer facets never moves the body of the asset.
+_ANCHORS: contextvars.ContextVar[tuple[str, list] | None] = contextvars.ContextVar("anchors", default=None)
+
+
+def anchoring(mode: str, record: list):
+    """Context token for ``registry``: mode "record" (LOD0) or "replay" (LOD1+)."""
+    return _ANCHORS.set((mode, record))
+
+
+def end_anchoring(token) -> None:
+    _ANCHORS.reset(token)
+
+
+def _anchored(target: Mesh, offset) -> None:
+    state = _ANCHORS.get()
+    if state is not None:
+        mode, rec = state
+        if mode == "record":
+            rec.append(offset)
+        elif rec:
+            offset = rec.pop(0)
+    if any(abs(c) > 1e-12 for c in offset):
+        target.translate(offset)
 
 
 def cyl(m: Mesh, p0, p1, radius: float, sides: int, swatch, r1: float | None = None, name: str = "cyl", phase: float = 0.0) -> int:
@@ -47,20 +74,36 @@ def wall_with_opening(
         slab(m, hole_x0, 0.0, hole_z1, hole_x1, thickness, height, swatch, name + "_t")
 
 
-def lobes(m: Mesh, rng, centre, radius: float, count: int, swatches: list[str], detail: int = 1, squash: float = 0.8, name: str = "lobe") -> None:
-    """Cluster of jittered blobs (foliage canopies, bushes)."""
+def lobes(
+    m: Mesh, rng, centre, radius: float, count: int, swatches: list[str], detail: int = 1, squash: float = 0.8, name: str = "lobe", emit: int | None = None
+) -> None:
+    """Cluster of jittered blobs (foliage canopies, bushes).
+
+    ``count`` is the LOD0 layout; ``emit`` (default: all) keeps only the largest lobes, and
+    ``emit=1`` replaces the cluster by one blob of the cluster radius. The layout is drawn from a
+    child stream, so the parent stream advances by two draws at every LOD (code review CR-2).
+    """
+    sub = type(rng)(rng.next_u32(), rng.next_u32())
+    plan = []
     for k in range(count):
-        a = 2 * math.pi * k / max(1, count) + rng.uniform(-0.4, 0.4)
-        d = radius * (0.45 if count > 1 else 0.0) * rng.uniform(0.7, 1.1)
-        r = radius * rng.uniform(0.62, 0.8) if count > 1 else radius
-        z = centre[2] + rng.uniform(-0.15, 0.25) * radius
+        a = 2 * math.pi * k / max(1, count) + sub.uniform(-0.4, 0.4)
+        d = radius * (0.45 if count > 1 else 0.0) * sub.uniform(0.7, 1.1)
+        r = radius * sub.uniform(0.62, 0.8) if count > 1 else radius
+        z = centre[2] + sub.uniform(-0.15, 0.25) * radius
+        plan.append((k, a, d, r, z, sub.next_u32(), sub.next_u32()))
+    emit = count if emit is None else max(1, min(emit, count))
+    if emit == 1 and count > 1:
+        plan = [(-1, 0.0, 0.0, radius, centre[2], plan[0][5], plan[0][6])]  # named "<name>all"
+    elif emit < count:
+        plan = sorted(sorted(plan, key=lambda t: (-t[3], t[0]))[:emit])
+    for k, a, d, r, z, s0, s1 in plan:
         m.blob(
             (r, r, r * squash),
-            swatches[k % len(swatches)],
-            rng,
+            swatches[max(k, 0) % len(swatches)],
+            type(rng)(s0, s1),
             Xf(at=(centre[0] + d * math.cos(a), centre[1] + d * math.sin(a), z - r * squash)),
             detail=detail,
-            name=f"{name}{k}",
+            name=f"{name}{k}" if k >= 0 else f"{name}all",
         )
 
 
@@ -79,7 +122,7 @@ def ground_base(m: Mesh, mesh_after_build: Mesh | None = None) -> None:
     target = mesh_after_build or m
     z0 = min(v[2] for v in target.verts)
     if abs(z0) > 1e-9:
-        target.translate((0.0, 0.0, -z0))
+        target.translate((0.0, 0.0, -z0))  # every LOD touches the ground; only XY is anchored
 
 
 def centre_base(m: Mesh) -> None:
@@ -87,12 +130,12 @@ def centre_base(m: Mesh) -> None:
     from .checks import base_centre
 
     cx, cy = base_centre(m)
-    m.translate((-cx, -cy, 0.0))
+    _anchored(m, (-cx, -cy, 0.0))
 
 
 def centre_xy(m: Mesh) -> None:
     (x0, y0, _), (x1, y1, _) = m.bounds()
-    m.translate((-(x0 + x1) / 2, -(y0 + y1) / 2, 0.0))
+    _anchored(m, (-(x0 + x1) / 2, -(y0 + y1) / 2, 0.0))
 
 
 def heightfield(m: Mesh, nx: int, ny: int, sx: float, sy: float, height, top_swatch, side_swatch: str, name: str = "terrain") -> int:

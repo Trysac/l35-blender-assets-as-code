@@ -11,6 +11,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+from . import shapes
 from .mesh import Mesh
 from .meta import AssetMeta, Context, Params
 
@@ -40,8 +41,20 @@ class Asset:
         return self.module.P(**v.params)
 
     def build(self, v: Variant, lod: int = 0) -> Mesh:
+        """One LOD. Lower LODs replay the centring offsets of LOD0 (pivot never jumps, CR-1)."""
         p = self.params(v)
-        mesh = self.module.build(p, v.seed, Context(self.meta.id, lod=lod))
+        record: list = []
+        if lod > 0:
+            token = shapes.anchoring("record", record)
+            try:
+                self.module.build(p, v.seed, Context(self.meta.id, lod=0))
+            finally:
+                shapes.end_anchoring(token)
+        token = shapes.anchoring("record" if lod == 0 else "replay", record)
+        try:
+            mesh = self.module.build(p, v.seed, Context(self.meta.id, lod=lod))
+        finally:
+            shapes.end_anchoring(token)
         if not isinstance(mesh, Mesh):
             raise TypeError(f"{self.meta.id}.build must return tk_assets.Mesh")
         mesh.compact()

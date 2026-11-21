@@ -56,13 +56,17 @@ def main() -> int:
     out = ROOT / a["out"]
     pal = Palette.load(ROOT / "palette" / "default.json")
     atlas = ROOT / "palette" / "T_Palette_256.png"
-    atlas.write_bytes(pal.atlas_png())
+    png = pal.atlas_png()
+    if not atlas.exists() or atlas.read_bytes() != png:  # no churn from a different zlib (CR-11)
+        if not atlas.exists() or _pixels(atlas.read_bytes()) != _pixels(png):
+            atlas.write_bytes(png)
     assets = discover(only=a["only"])
     if not assets:
         print(f"no asset matches {a['only']}", file=sys.stderr)
         return 1
     manifest_path = out / "manifest.json"
-    entries = {e["id"]: e for e in json.loads(manifest_path.read_text(encoding="utf-8"))["assets"]} if manifest_path.exists() and a["only"] else {}
+    partial = a["only"] or a["variant"]  # a partial build merges into the manifest (CR-7)
+    entries = {e["id"]: e for e in json.loads(manifest_path.read_text(encoding="utf-8"))["assets"]} if manifest_path.exists() and partial else {}
     failures = 0
     t0 = time.time()
     for asset in assets:
@@ -73,8 +77,7 @@ def main() -> int:
             lods = asset.lods(v)
             problems = checks.all_checks(lods[0], asset.meta)
             for k, m in enumerate(lods[1:], start=1):
-                problems += [f"LOD{k}: {p}" for p in checks.degenerate_faces(m) + checks.closed_parts(m, asset.meta.open_parts_ok)]
-                problems += checks.budget(m.tris(), asset.meta.budget[k], f"LOD{k}")
+                problems += checks.lod_checks(m, asset.meta, k)
             if problems:
                 failures += 1
                 print(f"FAIL {vid}: " + "; ".join(problems[:6]))
@@ -156,7 +159,7 @@ def main() -> int:
 
 
 def bpy_scene_turntable(cam, mesh, stem: Path, obj) -> None:
-    """24-frame turntable at 256 px (frames assembled into an APNG by tools/apng.py)."""
+    """24-frame turntable at 256 px (PNG frames in previews/<id>_turn/; the gallery uses model-viewer instead, ADR-0007)."""
     import bpy  # type: ignore[import-not-found]
 
     sc = bpy.context.scene
@@ -167,6 +170,19 @@ def bpy_scene_turntable(cam, mesh, stem: Path, obj) -> None:
         tb.render(stem / f"{f:02d}.png")
     obj.rotation_euler = (0.0, 0.0, 0.0)
     sc.render.resolution_x = sc.render.resolution_y = 512
+
+
+def _pixels(png: bytes) -> bytes:
+    """Decoded scanlines of our own PNG (IDAT chunks inflated), to compare atlases by content."""
+    import zlib
+
+    data, pos = b"", 8
+    while pos < len(png):
+        n = int.from_bytes(png[pos : pos + 4], "big")
+        if png[pos + 4 : pos + 8] == b"IDAT":
+            data += png[pos + 8 : pos + 8 + n]
+        pos += 12 + n
+    return zlib.decompress(data)
 
 
 if __name__ == "__main__":

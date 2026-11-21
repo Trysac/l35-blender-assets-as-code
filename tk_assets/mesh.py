@@ -212,7 +212,12 @@ class Mesh:
         return self._add(v, f, xf, name)
 
     def blob(self, radii: Vec, swatch: str, rng, xf: Xf | None = None, detail: int = 1, jitter: float = 0.12, name: str = "blob") -> int:
-        """Low-poly rock/foliage lump: a lathe sphere (6 or 8 sides) with per-vertex jitter."""
+        """Low-poly rock/foliage lump: a lathe sphere (6, 8 or 10 sides) with per-vertex jitter.
+
+        The jitter comes from a child stream seeded by two draws of ``rng``, so the parent stream
+        advances by the same amount at every ``detail`` and LODs keep the layout (ADR-0002).
+        """
+        rng = type(rng)(rng.next_u32(), rng.next_u32())
         sides = 6 if detail == 0 else 8 if detail == 1 else 10
         rings = 3 if detail == 0 else 4 if detail == 1 else 5
         prof = [(0.0, -1.0)]
@@ -221,7 +226,6 @@ class Mesh:
             prof.append((math.sin(a), -math.cos(a)))
         prof.append((0.0, 1.0))
         pid = self.lathe(prof, sides, swatch, Xf(), name=name, phase_deg=rng.uniform(0, 360 / sides))
-        start = min(f.verts[0] for f in self.faces if f.part == pid)
         idxs = sorted({i for f in self.faces if f.part == pid for i in f.verts})
         xf = xf or Xf()
         for i in idxs:
@@ -229,7 +233,6 @@ class Mesh:
             k = 1.0 + rng.uniform(-jitter, jitter)
             local = (x * radii[0] * k, y * radii[1] * k, (z + 1.0) * radii[2] * (1.0 + rng.uniform(-jitter, jitter) * 0.5))
             self.verts[i] = xf.apply(local)
-        del start
         self.triangulate(pid)  # jittered quads are not planar
         return pid
 

@@ -18,5 +18,5 @@ const run = (cmd, args, cwd) => {
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
 run("npm", ["run", "build"], join(root, "site"));
-run("npx", ["--yes", "wrangler@4", "pages", "deploy", "dist", "--project-name", "lowpoly-sampler", "--branch", "main"], join(root, "site"));
+run("npx", ["--no-install", "wrangler", "pages", "deploy", "dist", "--project-name", "lowpoly-sampler", "--branch", "main"], join(root, "site"));
 console.log(`deployed: add the custom domain lowpoly.${process.env.PORTFOLIO_DOMAIN} to the Pages project if not done yet`);

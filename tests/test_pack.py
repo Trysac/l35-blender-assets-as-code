@@ -35,9 +35,7 @@ def test_variant_passes_all_checks(asset, variant):
     lods = asset.lods(variant)
     assert checks.all_checks(lods[0], asset.meta) == []
     for k, m in enumerate(lods[1:], start=1):
-        assert checks.closed_parts(m, asset.meta.open_parts_ok) == []
-        assert checks.degenerate_faces(m) == []
-        assert checks.budget(m.tris(), asset.meta.budget[k], "LOD") == []
+        assert checks.lod_checks(m, asset.meta, k) == []
         assert m.tris() <= 0.6 * lods[k - 1].tris()
     assert {f.swatch for m in lods for f in m.faces} <= SWATCHES
 
@@ -59,3 +57,22 @@ def test_registry_errors(tmp_path):
     with pytest.raises(ValueError):
         registry.load_variants(bad)
     assert registry.discover(only="NAT_tree_pine")[0].id == "NAT_tree_pine"
+
+
+def _centroid(m, name):
+    pid = next(i for i, p in enumerate(m.parts) if p.name == name)
+    vs = {i for f in m.faces if f.part == pid for i in f.verts}
+    return [sum(m.verts[i][c] for i in vs) / len(vs) for c in range(3)]
+
+
+@pytest.mark.parametrize(("asset_id", "part"), [("NAT_rock_flat", "slab"), ("NAT_bush_round", "lobe0"), ("NAT_tree_quenua", "stem0a")])
+def test_lower_lods_keep_the_layout(asset_id, part):
+    """Code review CR-1/CR-2: dropping a part or facets never moves the body of the asset."""
+    asset = next(a for a in ASSETS if a.id == asset_id)
+    for v in asset.variants:
+        lods = asset.lods(v)
+        size = max(hi - lo for lo, hi in zip(*lods[0].bounds(), strict=True))
+        c0 = _centroid(lods[0], part)
+        for m in lods[1:]:
+            if any(p.name == part for p in m.parts):
+                assert max(abs(a - b) for a, b in zip(_centroid(m, part), c0, strict=True)) < 0.06 * size

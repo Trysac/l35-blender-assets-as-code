@@ -19,7 +19,7 @@ META = AssetMeta(id="NAT_bush_flowering", kit="NAT", kind="prop", size="medium",
 def build(p: P, seed: int, ctx) -> Mesh:
     rng = ctx.rng(seed)
     m = Mesh()
-    lobes(m, rng, (0.0, 0.0, p.radius_m * 0.85), p.radius_m, ctx.detail(4, 2, 1), ["leaf_mid", "leaf_dark"], detail=ctx.detail(1, 0, 0), squash=0.7)
+    lobes(m, rng, (0.0, 0.0, p.radius_m * 0.85), p.radius_m, 4, ["leaf_mid", "leaf_dark"], detail=ctx.detail(1, 0, 0), squash=0.7, emit=ctx.detail(4, 2, 1))
     colour = ["flower_red", "flower_yellow", "flower_purple"][p.colour]
     n = ctx.detail(p.flowers, p.flowers // 2, 0)
     for k in range(p.flowers):
