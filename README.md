@@ -11,6 +11,10 @@
 
 ![Town square composed from a Seedworks floorplan](docs/img/scene-town.webp)
 
+<img src="docs/img/gallery-light.png" alt="Gallery, light theme" width="49%"> <img src="docs/img/gallery-dark.png" alt="Gallery, dark theme" width="49%">
+
+<img src="docs/img/gallery-mobile-light.png" alt="Gallery on a phone, light theme" width="24%"> <img src="docs/img/gallery-mobile-dark.png" alt="Gallery on a phone, dark theme" width="24%">
+
 | ![](docs/img/sheet-nat.webp) | ![](docs/img/sheet-sie.webp) | ![](docs/img/sheet-cmp.webp) |
 |---|---|---|
 | `NAT` nature (22) | `SIE` highland village (26) | `CMP` camp (16) |

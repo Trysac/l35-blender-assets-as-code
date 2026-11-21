@@ -1,6 +1,6 @@
 # Trysac Low-Poly Sampler — state
 
-Last update: 2026-11-21 (v1.0.0: 64 assets, 192 variants, Godot verified, gallery; private repository)
+Last update: 2026-11-21 (v1.0.1: gallery UI/UX audit fixes, see docs/reviews/ux-audit-2026-11-21.md; private repository)
 Phase: F6 — v1.0.0 built and validated; waiting on Miguel for style review, engines and publishing
 
 ## Waiting on Miguel

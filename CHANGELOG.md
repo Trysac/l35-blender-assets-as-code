@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.1] — 2026-11-21
+UI/UX audit of the gallery ([report](docs/reviews/ux-audit-2026-11-21.md)). Assets, scripts and
+hashes unchanged.
+### Fixed
+- Accessible names match the visible text on the 64 cards and the theme button; e2e axe now
+  includes `wcag21a` and checks the open 3D viewer.
+- The code sample takes keyboard focus; every control is at least 44 × 44 px.
+- Scene switcher uses toggle buttons instead of tabs without tab behaviour.
+### Added
+- Value proposition and "Browse the assets" button; empty state for searches with no match.
+### Changed
+- Two-column grid on phones; plain-language scene captions and counts; README gallery captures
+  in light and dark, desktop and mobile.
+
 ## [1.0.0] — 2026-11-21
 ### Added
 - `tk_assets` 1.0.0: PCG32 of R4 (same vectors as Seedworks), pure-Python low-poly mesh builder,

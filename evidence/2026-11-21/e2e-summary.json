@@ -1,33 +1,33 @@
 {
  "schema": "devlog.v1",
  "type": "ci",
- "at": "2026-11-21T02:06:23-05:00",
+ "at": "2026-11-21T11:47:59-05:00",
  "branch": "main",
- "sha": "866d496",
+ "sha": "ec45674",
  "target": "e2e",
  "conclusion": "success",
- "minutes": 0.72,
+ "minutes": 0.83,
  "failed_step": null,
- "tests_total": 4,
+ "tests_total": 5,
  "tests_failed": 0,
  "steps": [
   {
    "name": "site-build",
    "ok": true,
    "skipped": false,
-   "seconds": 4.4
+   "seconds": 4.5
   },
   {
    "name": "playwright",
    "ok": true,
    "skipped": false,
-   "seconds": 14.1
+   "seconds": 20.3
   },
   {
    "name": "lighthouse",
    "ok": true,
    "skipped": false,
-   "seconds": 24.7
+   "seconds": 25
   }
  ],
  "details": [
@@ -35,21 +35,21 @@
    "name": "site-build",
    "ok": true,
    "skipped": false,
-   "ms": 4429,
+   "ms": 4463,
    "detail": "catalog: 64 assets, 192 variants, 3 scenes"
   },
   {
    "name": "playwright",
    "ok": true,
    "skipped": false,
-   "ms": 14066,
-   "detail": "4 passed (axe WCAG 2.2 AA light + dark)"
+   "ms": 20253,
+   "detail": "5 passed (axe WCAG 2.2 AA light + dark)"
   },
   {
    "name": "lighthouse",
    "ok": true,
    "skipped": false,
-   "ms": 24730,
+   "ms": 24983,
    "detail": "lighthouse: worst category 100 (gate ≥ 95)"
   }
  ]

@@ -6,6 +6,10 @@
 
 ![Plaza del pueblo compuesta desde una planta de Seedworks](docs/img/scene-town.webp)
 
+<img src="docs/img/gallery-light.png" alt="Galería, tema claro" width="49%"> <img src="docs/img/gallery-dark.png" alt="Galería, tema oscuro" width="49%">
+
+<img src="docs/img/gallery-mobile-light.png" alt="Galería en el móvil, tema claro" width="24%"> <img src="docs/img/gallery-mobile-dark.png" alt="Galería en el móvil, tema oscuro" width="24%">
+
 ## Qué contiene
 - **64 assets y 192 variantes publicadas**: 24 módulos de entorno en rejilla de 2 m (3 m por
   planta) y 40 props, en tres kits combinables: naturaleza (`NAT`), pueblo de sierra (`SIE`) y
