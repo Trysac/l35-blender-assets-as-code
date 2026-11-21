@@ -33,10 +33,10 @@ nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 main { max-width: 1400px; margin: 0 auto; padding: 16px 24px 40px; }
 @media (max-width: 700px) { main, .top { padding-left: 16px; padding-right: 16px; } }
 
-button { font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; min-height: 40px; cursor: pointer; }
+button { font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; min-height: 44px; min-width: 44px; cursor: pointer; }
 button:hover { border-color: var(--accent); }
 button.ghost { background: transparent; }
-.chip[aria-pressed="true"], [role=tab][aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 
 .scenes { margin-bottom: 24px; }
 .scene-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
@@ -48,8 +48,8 @@ button.ghost { background: transparent; }
 .bar h2 { margin: 0; font-size: 1.2rem; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .filters [role=group] { display: flex; flex-wrap: wrap; gap: 6px; }
-.search input { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; min-height: 40px; width: 240px; max-width: 100%; }
-.grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.search input { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; min-height: 44px; width: 240px; max-width: 100%; }
+.grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .card { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; background: var(--surface); border-radius: var(--radius); text-align: left; }
 .card img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; background: #d9d4c9; }
 .card .title { font-weight: 600; }
@@ -73,6 +73,14 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .foot { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 16px; border-top: 1px solid var(--border); }
 [hidden] { display: none !important; }
 /* Reserve space for the controls rendered by script (no layout shift). */
-.scene-tabs, .filters [role=group] { min-height: 40px; }
+.scene-tabs, .filters [role=group] { min-height: 44px; }
 .bar h2 { min-height: 1.6em; }
 .cover img { background: #d9d4c9; }
+/* UX audit 2026-11-21: value proposition, 44 px targets (WCAG 2.5.5), visible scenes heading. */
+nav a, .skip, .cta a, #download { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+.intro { font-size: 1.15rem; max-width: 65ch; margin: 8px 0 12px; }
+.cta { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 0 0 24px; }
+.button { padding: 0 18px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.button:hover { filter: brightness(1.08); }
+#h-scenes { font-size: 1.2rem; margin: 0 0 10px; }
+.empty { padding: 24px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }

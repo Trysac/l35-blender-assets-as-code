@@ -3,3 +3,4 @@ public/assets/
 dist/
 test-results/
 playwright-report/
+.cache/

@@ -24,9 +24,9 @@ applyTheme();
 
 // ------------------------------------------------------------------ scenes
 const SCENE_TEXT: Record<string, string> = {
-  town: "Town square — a Seedworks building.floorplan turned into village modules",
-  forest: "Forest clearing — a Seedworks cave.cellular map planted with the nature kit",
-  camp: "Camp — a Seedworks path.td_route trail lined with camp props",
+  town: "Town square: village modules placed on a procedurally generated floor plan",
+  forest: "Forest clearing: a procedural cave map planted with the nature kit",
+  camp: "Camp: a procedural trail lined with camp props",
 };
 function showScene(name: string) {
   const img = $<HTMLImageElement>("cover");
@@ -34,12 +34,12 @@ function showScene(name: string) {
   img.alt = SCENE_TEXT[name] ?? name;
   const s = catalog.scenes.find((x) => x.name === name);
   $("cover-cap").textContent = `${SCENE_TEXT[name] ?? name}${s ? ` · ${s.placements} placements` : ""}`;
-  document.querySelectorAll<HTMLButtonElement>("#scene-tabs [role=tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.scene === name)));
+  document.querySelectorAll<HTMLButtonElement>("#scene-tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scene === name)));
 }
 $("scene-tabs").replaceChildren(...catalog.scenes.map((s) => {
   const b = document.createElement("button");
   b.type = "button";
-  b.setAttribute("role", "tab");
+  b.className = "chip";
   b.dataset.scene = s.name;
   b.textContent = s.name[0]!.toUpperCase() + s.name.slice(1);
   b.addEventListener("click", () => showScene(s.name));
@@ -70,13 +70,15 @@ $<HTMLInputElement>("q").addEventListener("input", (e) => { filter.q = (e.target
 function renderGrid() {
   const list = filterAssets(catalog.assets, filter);
   const s = stats(list);
-  $("count").textContent = `${s.assets} assets · ${s.variants} variants · ${s.tris} tris average`;
+  $("count").textContent = `${s.assets} assets · ${s.variants} variants · ${s.tris} triangles on average`;
+  const empty = $("empty");
+  empty.hidden = list.length > 0;
+  empty.textContent = list.length ? "" : `No assets match these filters${filter.q ? ` and “${filter.q}”` : ""}. Try another word, or choose All kits and All.`;
   $("grid").replaceChildren(...list.map((a) => {
     const li = document.createElement("li");
     const b = document.createElement("button");
     b.type = "button";
     b.className = "card";
-    b.setAttribute("aria-label", `${a.title}, ${KITS[a.kit]}, ${a.variants.length} variants`);
     const img = document.createElement("img");
     img.src = `${base}assets/thumbs/${a.variants[0]!.id}.webp`;
     img.alt = "";
@@ -89,7 +91,7 @@ function renderGrid() {
     t.textContent = a.title;
     const meta = document.createElement("span");
     meta.className = "meta";
-    meta.textContent = `${a.kit} · ${a.kind} · ${a.variants[0]!.tris[0]} tris`;
+    meta.textContent = `${KITS[a.kit]} · ${a.kind} · ${a.variants.length} variants · ${a.variants[0]!.tris[0]} triangles`;
     b.append(img, t, meta);
     b.addEventListener("click", () => void openViewer(a));
     li.append(b);
@@ -143,4 +145,8 @@ async function openViewer(a: Asset, variant = 0) {
 }
 
 $("snippet").textContent = SNIPPET;
+{
+  const all = stats(catalog.assets);
+  $("intro").textContent = `${all.assets} free low-poly assets and ${all.variants} seeded variants for Godot, Unity and Unreal. Each one is rebuilt from a Python script and a seed. Models CC0, free for any use.`;
+}
 $("ver").textContent = `v${catalog.version} · Blender ${catalog.blender}`;

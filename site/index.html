@@ -23,14 +23,16 @@
         <a href="#scenes">Sample scenes</a>
         <a href="#code">How it is made</a>
         <a href="https://github.com/Trysac/l35-blender-assets-as-code#readme">Docs</a>
-        <button id="theme" class="ghost" type="button" aria-label="Toggle colour theme">Theme: system</button>
+        <button id="theme" class="ghost" type="button">Theme: system</button>
       </nav>
     </header>
 
     <main>
       <section id="scenes" class="scenes" aria-labelledby="h-scenes">
-        <h2 id="h-scenes" class="visually-hidden">Sample scenes</h2>
-        <div class="scene-tabs" role="tablist" aria-label="Sample scenes" id="scene-tabs"></div>
+        <p class="intro" id="intro">Free low-poly assets for Godot, Unity and Unreal, each one rebuilt from a Python script and a seed.</p>
+        <p class="cta"><a class="button" href="#gallery">Browse the assets</a></p>
+        <h2 id="h-scenes">Sample scenes</h2>
+        <div class="scene-tabs" role="group" aria-label="Sample scenes" id="scene-tabs"></div>
         <figure class="cover">
           <img id="cover" alt="" width="1280" height="720" />
           <figcaption id="cover-cap"></figcaption>
@@ -46,13 +48,14 @@
             <label class="search"><span class="visually-hidden">Search assets</span><input id="q" type="search" placeholder="Search: tree, wall, tent…" /></label>
           </div>
         </div>
-        <ul id="grid" class="grid" aria-live="polite"></ul>
+        <ul id="grid" class="grid"></ul>
+        <p id="empty" class="empty" role="status" hidden></p>
       </section>
 
       <section id="code" class="code" aria-labelledby="h-code">
         <h2 id="h-code">Every asset in this pack is a Python script</h2>
         <p>Parameters and a seed rebuild the model; <code>tk_assets</code> uses the same PCG32 stream as Seedworks (L34), so a variant is a name, a seed and a few numbers. The pipeline validates geometry, UVs and budgets, exports glTF and FBX with LODs and collision, and renders the previews you see here. No AI mesh generator, no third-party models.</p>
-        <pre><code id="snippet"></code></pre>
+        <pre tabindex="0" aria-label="Example asset script"><code id="snippet"></code></pre>
       </section>
     </main>
 
