@@ -14,6 +14,12 @@
 - Engine integrations: Godot package, Unity 6 URP editor importer, Unreal 5 Python import script.
 - Gallery: filters, lazy `<model-viewer>`, variant explorer, scene covers.
 
+### Changed after the independent reviews
+- Lower LODs keep the LOD0 layout and pivot; every geometry check runs on every LOD, including
+  per-shell volume, n-gon planarity and per-triangle area (docs/reviews/code.md).
+- Release zips are packed from `HEAD`, refuse variants that failed their checks and are
+  byte-identical when packed twice; `cli.py export` and `preview` commands; wrangler pinned.
+
 ### Public API (`tk_assets`)
 `Mesh`, `Xf`, `Params`, `rng_field`, `AssetMeta`, `Context`, `Pcg32`; `tk_assets.shapes`;
 `tk_assets.checks`; `tk_assets.registry.discover`; `tk_assets.compose`.

@@ -1,12 +1,12 @@
 {
  "schema": "devlog.v1",
  "type": "ci",
- "at": "2026-11-21T01:46:53-05:00",
+ "at": "2026-11-21T02:08:33-05:00",
  "branch": "main",
- "sha": "87ec721",
+ "sha": "866d496",
  "target": "eval",
  "conclusion": "success",
- "minutes": 2.09,
+ "minutes": 2.08,
  "failed_step": null,
  "tests_total": 0,
  "tests_failed": 0,
@@ -15,13 +15,13 @@
    "name": "build",
    "ok": true,
    "skipped": false,
-   "seconds": 48
+   "seconds": 37.2
   },
   {
    "name": "build",
    "ok": true,
    "skipped": false,
-   "seconds": 41.7
+   "seconds": 37.1
   },
   {
    "name": "determinism",
@@ -33,25 +33,31 @@
    "name": "compose",
    "ok": true,
    "skipped": false,
-   "seconds": 4
+   "seconds": 3.7
   },
   {
    "name": "validate",
    "ok": true,
    "skipped": false,
-   "seconds": 2.1
+   "seconds": 1.8
   },
   {
    "name": "release",
    "ok": true,
    "skipped": false,
-   "seconds": 1.3
+   "seconds": 9.5
+  },
+  {
+   "name": "release-repro",
+   "ok": true,
+   "skipped": false,
+   "seconds": 9.7
   },
   {
    "name": "godot",
    "ok": true,
    "skipped": false,
-   "seconds": 26.5
+   "seconds": 24.5
   }
  ],
  "details": [
@@ -59,15 +65,15 @@
    "name": "build",
    "ok": true,
    "skipped": false,
-   "ms": 48001,
-   "detail": "built 192 variants in 46.4 s, 0 failing"
+   "ms": 37201,
+   "detail": "built 192 variants in 36.0 s, 0 failing"
   },
   {
    "name": "build",
    "ok": true,
    "skipped": false,
-   "ms": 41665,
-   "detail": "built 192 variants in 40.4 s, 0 failing"
+   "ms": 37104,
+   "detail": "built 192 variants in 35.9 s, 0 failing"
   },
   {
    "name": "determinism",
@@ -80,28 +86,35 @@
    "name": "compose",
    "ok": true,
    "skipped": false,
-   "ms": 3993,
+   "ms": 3729,
    "detail": "scene town: 205 placements\r; scene forest: 282 placements\r; scene camp: 130 placements\r"
   },
   {
    "name": "validate",
    "ok": true,
    "skipped": false,
-   "ms": 2107,
+   "ms": 1831,
    "detail": "validate: 192 variants, 286 glb files, pack 4.9 MB zipped, 0 problems"
   },
   {
    "name": "release",
    "ok": true,
    "skipped": false,
-   "ms": 1250,
+   "ms": 9538,
    "detail": "1.0.0_godot.zip: 3.45 MB\r; 1.0.0_unity.zip: 4.55 MB\r; 1.0.0_unreal.zip: 4.55 MB\r; 1.0.0_source.zip: 0.17 MB"
+  },
+  {
+   "name": "release-repro",
+   "ok": true,
+   "skipped": false,
+   "ms": 9673,
+   "detail": "release zips byte-identical when packed twice"
   },
   {
    "name": "godot",
    "ok": true,
    "skipped": false,
-   "ms": 26517,
+   "ms": 24546,
    "detail": "godot smoke: ok (0 errors)"
   }
  ]

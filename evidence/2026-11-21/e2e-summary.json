@@ -1,13 +1,13 @@
 {
  "schema": "devlog.v1",
  "type": "ci",
- "at": "2026-11-21T01:47:39-05:00",
+ "at": "2026-11-21T02:06:23-05:00",
  "branch": "main",
- "sha": "87ec721",
+ "sha": "866d496",
  "target": "e2e",
- "conclusion": "failure",
- "minutes": 0.77,
- "failed_step": "lighthouse",
+ "conclusion": "success",
+ "minutes": 0.72,
+ "failed_step": null,
  "tests_total": 4,
  "tests_failed": 0,
  "steps": [
@@ -15,19 +15,19 @@
    "name": "site-build",
    "ok": true,
    "skipped": false,
-   "seconds": 4.5
+   "seconds": 4.4
   },
   {
    "name": "playwright",
    "ok": true,
    "skipped": false,
-   "seconds": 15.7
+   "seconds": 14.1
   },
   {
    "name": "lighthouse",
-   "ok": false,
+   "ok": true,
    "skipped": false,
-   "seconds": 25.6
+   "seconds": 24.7
   }
  ],
  "details": [
@@ -35,22 +35,22 @@
    "name": "site-build",
    "ok": true,
    "skipped": false,
-   "ms": 4509,
+   "ms": 4429,
    "detail": "catalog: 64 assets, 192 variants, 3 scenes"
   },
   {
    "name": "playwright",
    "ok": true,
    "skipped": false,
-   "ms": 15744,
+   "ms": 14066,
    "detail": "4 passed (axe WCAG 2.2 AA light + dark)"
   },
   {
    "name": "lighthouse",
-   "ok": false,
+   "ok": true,
    "skipped": false,
-   "ms": 25639,
-   "detail": "lighthouse: worst category 77 (gate ≥ 95)"
+   "ms": 24730,
+   "detail": "lighthouse: worst category 100 (gate ≥ 95)"
   }
  ]
 }
