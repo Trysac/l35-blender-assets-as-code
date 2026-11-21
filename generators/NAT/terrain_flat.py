@@ -16,6 +16,7 @@ def build(p: P, seed: int, ctx) -> Mesh:
     rng = ctx.rng(seed)
     n = ctx.detail(4, 2)
     bumps = {(i, j): rng.uniform(-p.bumpiness, p.bumpiness) for i in range(5) for j in range(5)}
+    moss = {(i, j): rng.chance(12) for i in range(4) for j in range(4)}
     m = Mesh()
 
     def h(x, y):
@@ -23,5 +24,5 @@ def build(p: P, seed: int, ctx) -> Mesh:
         edge = i in (0, 4) or j in (0, 4)
         return 0.3 + (0.0 if edge else bumps[(i, j)])
 
-    heightfield(m, n, n, 2.0, 2.0, h, lambda i, j: "grass_mid" if (i + j) % 3 else "moss", "soil")
+    heightfield(m, n, n, 2.0, 2.0, h, lambda i, j: "moss" if moss.get((i, j)) and n == 4 else "grass_mid", "soil")
     return m
