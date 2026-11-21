@@ -116,6 +116,11 @@ const steps = {
     const p = sh(py, ["-m", "pip", "check"], { capture: true });
     return { ok: r.code === 0 && p.code === 0, detail: `npm: ${r.code === 0 ? "0 high" : "high findings"}; pip check: ${p.code === 0 ? "ok" : "broken"}` };
   },
+  manifest: () => {
+    const r = sh("node", ["tools/validate-manifest.mjs"], { capture: true });
+    if (r.code === 2) return { ok: true, skipped: true, detail: "platform schema checkout not found" };
+    return { ok: r.code === 0, detail: lastLine(r.out + r.err) };
+  },
   devlog: () => {
     const r = sh(py, [join("tools", "devlog-lint.py")], { capture: true });
     return { ok: r.code === 0, detail: lastLine(r.out) };
@@ -149,7 +154,7 @@ function record(target, t0) {
   return failed.length ? 1 : 0;
 }
 
-const CI = ["ruff", "pytest", "build", "compose", "validate", "release", "godot", "site-check", "site-test", "devlog", "gitleaks", "audit"];
+const CI = ["ruff", "pytest", "build", "compose", "validate", "release", "godot", "site-check", "site-test", "manifest", "devlog", "gitleaks", "audit"];
 
 const targets = {
   setup() {

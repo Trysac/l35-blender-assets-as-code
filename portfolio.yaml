@@ -1,0 +1,61 @@
+# Portfolio Hub manifest (doc 06 §6.1, mesh §6 bis). Validate: node tools/validate-manifest.mjs
+schemaVersion: 1
+id: l35-blender-assets-as-code
+title: Trysac Low-Poly Sampler — assets as code
+tagline: Every low-poly asset is a seeded Python script for Blender
+type: creative-tech
+domains: [gamedev, 3d-assets, procedural-generation]
+status: beta
+featured: false
+period: { start: '2026-11', end: null }
+role: Technical artist and pipeline engineer
+stack: [python, blender, gltf, godot, unity, unreal, typescript, vite, model-viewer, pytest]
+links:
+  demo: null # needs-miguel: https://lowpoly.<PORTFOLIO_DOMAIN>
+  video: null
+  caseStudy: hub
+problem: >-
+  Free low-poly packs are plentiful but fixed: nobody can regenerate, recolour or extend them, and
+  their quality is unverified. This pack is 64 seeded Python scripts producing 192 variants that
+  pass geometry checks, the Khronos validator and a real Godot import on every build.
+outcomes:
+  - 192 of 192 published variants pass geometry, UV, pivot, grid and budget checks
+  - Khronos glTF validator reports 0 errors and 0 warnings on 286 exported files
+  - Godot 4.7 imports all 192 models and 3 sample scenes with 0 errors
+  - Two clean builds produce identical geometry hashes and byte-identical glb files
+evidence:
+  - { kind: eval, source: evidence/2026-11-21/eval-summary.json, date: '2026-11-21' }
+  - { kind: lighthouse, source: evidence/2026-11-21/lighthouse-gallery.json, date: '2026-11-21' }
+highlights: [assets-as-code, determinism, gltf, engine-integration]
+learnings:
+  - Building geometry in pure Python made 3D assets testable and hashable without Blender.
+  - A watertight and outward-normal check on every part caught a winding bug before any export.
+  - Regenerating LODs from the same seed avoids the UV bleeding that edge-collapse decimation causes.
+visibility: private
+draft: true
+commercial:
+  name: Trysac Low-Poly Sampler
+  nameValidated: false
+  elevatorPitch: >-
+    Free low-poly packs cannot regenerate themselves. Every asset here is a seeded Python script:
+    64 assets and 192 variants validated by the Khronos validator and a real Godot import.
+  proofs:
+    - 192/192 variants pass every check
+    - gltf-validator 0 errors and 0 warnings on 286 files
+    - Godot 4.7 import of 192 models and 3 scenes, 0 errors
+  audience: Indie and jam developers on Godot, Unity and Unreal; technical artists; Trysac Kits buyers
+  differentiator: Unlike fixed CC0 packs, the source is code you can reseed, recolour and extend
+  hook: What if your asset pack were a Python script you could reseed?
+  keywords: [low poly, game assets, blender python, procedural, gltf, cc0]
+mesh:
+  provides:
+    - { kind: file, name: asset-manifest.v1, schema: schema/asset-manifest.v1.json }
+    - { kind: file, name: scene-layout.v1 }
+  consumes:
+    - { kind: file, name: procgen-result.v1, from: l34-procgen-core }
+  keys: [seed, geometry_hash]
+  resources: []
+  tech: auto
+  related:
+    - { project: l34-procgen-core, type: complements, note: Sample scenes are composed from Seedworks layouts }
+    - { project: l54-webxr-galeria-assets, type: complements, note: The XR showroom displays this pack }
