@@ -1,9 +1,9 @@
 """NAT_ichu_tuft — clump of dry highland grass (stylised)."""
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 from tk_assets import AssetMeta, Mesh, Params, Xf, rng_field
-from tk_assets.shapes import centre_base, cyl, slab, lobes, plank_row, ground_base, heightfield, block
+from tk_assets.shapes import centre_base, ground_base
 
 
 @dataclass(frozen=True)

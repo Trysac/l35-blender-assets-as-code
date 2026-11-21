@@ -1,9 +1,8 @@
 """CMP_drystone_wall — 2 m dry-stone wall of stacked irregular stones."""
 from dataclasses import dataclass
-import math
 
-from tk_assets import AssetMeta, Mesh, Params, Xf, rng_field
-from tk_assets.shapes import block, centre_base, cyl, gable, ground_base, plank_row, slab
+from tk_assets import AssetMeta, Mesh, Params, rng_field
+from tk_assets.shapes import ground_base, slab
 
 
 @dataclass(frozen=True)

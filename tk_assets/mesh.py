@@ -5,6 +5,7 @@ builds LODs, exports and renders (tk_assets.blender).
 Conventions (R5 §2): metres, Z up, faces counter-clockwise seen from outside, one palette swatch per
 face. A mesh is a list of *parts*; each part is closed (watertight) unless declared open.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -82,7 +83,7 @@ class Mesh:
             self.faces.append(Face(ids, sw, pid))
         return pid
 
-    def merge(self, other: "Mesh", xf: Xf | None = None) -> None:
+    def merge(self, other: Mesh, xf: Xf | None = None) -> None:
         xf = xf or Xf()
         flip = xf.flips()
         base, pbase = len(self.verts), len(self.parts)
@@ -97,19 +98,34 @@ class Mesh:
         """Axis-aligned box centred in X/Y, bottom at z=0 (or centred when base_z=False)."""
         sx, sy, sz = size[0] / 2, size[1] / 2, size[2]
         z0, z1 = (0.0, sz) if base_z else (-sz / 2, sz / 2)
-        v = [(-sx, -sy, z0), (sx, -sy, z0), (sx, sy, z0), (-sx, sy, z0),
-             (-sx, -sy, z1), (sx, -sy, z1), (sx, sy, z1), (-sx, sy, z1)]
-        f = [((0, 3, 2, 1), _sw(swatch, "bottom")), ((4, 5, 6, 7), _sw(swatch, "top")),
-             ((0, 1, 5, 4), _sw(swatch, "side")), ((1, 2, 6, 5), _sw(swatch, "side")),
-             ((2, 3, 7, 6), _sw(swatch, "side")), ((3, 0, 4, 7), _sw(swatch, "side"))]
+        v = [(-sx, -sy, z0), (sx, -sy, z0), (sx, sy, z0), (-sx, sy, z0), (-sx, -sy, z1), (sx, -sy, z1), (sx, sy, z1), (-sx, sy, z1)]
+        f = [
+            ((0, 3, 2, 1), _sw(swatch, "bottom")),
+            ((4, 5, 6, 7), _sw(swatch, "top")),
+            ((0, 1, 5, 4), _sw(swatch, "side")),
+            ((1, 2, 6, 5), _sw(swatch, "side")),
+            ((2, 3, 7, 6), _sw(swatch, "side")),
+            ((3, 0, 4, 7), _sw(swatch, "side")),
+        ]
         return self._add(v, f, xf, name)
 
-    def prism(self, radius: float, height: float, sides: int, swatch: str | dict, xf: Xf | None = None,
-              top_scale: float = 1.0, phase_deg: float = 0.0, name: str = "prism") -> int:
+    def prism(
+        self,
+        radius: float,
+        height: float,
+        sides: int,
+        swatch: str | dict,
+        xf: Xf | None = None,
+        top_scale: float = 1.0,
+        phase_deg: float = 0.0,
+        name: str = "prism",
+    ) -> int:
         """Faceted cylinder/frustum/cone standing on z=0. top_scale=0 makes a cone (apex)."""
         if sides < 3:
             raise ValueError("a prism needs at least 3 sides")
-        ring = [(math.cos(math.radians(phase_deg) + 2 * math.pi * i / sides), math.sin(math.radians(phase_deg) + 2 * math.pi * i / sides)) for i in range(sides)]
+        ring = [
+            (math.cos(math.radians(phase_deg) + 2 * math.pi * i / sides), math.sin(math.radians(phase_deg) + 2 * math.pi * i / sides)) for i in range(sides)
+        ]
         v: list[Vec] = [(radius * c, radius * s, 0.0) for c, s in ring]
         f: list[tuple[tuple[int, ...], str]] = [(tuple(reversed(range(sides))), _sw(swatch, "bottom"))]
         if top_scale <= 0:
@@ -126,8 +142,16 @@ class Mesh:
                 f.append(((i, j, sides + j, sides + i), _sw(swatch, "side")))
         return self._add(v, f, xf, name)
 
-    def lathe(self, profile: list[tuple[float, float]], sides: int, swatch: str | list[str], xf: Xf | None = None,
-              phase_deg: float = 0.0, name: str = "lathe", radial_jitter: list[float] | None = None) -> int:
+    def lathe(
+        self,
+        profile: list[tuple[float, float]],
+        sides: int,
+        swatch: str | list[str],
+        xf: Xf | None = None,
+        phase_deg: float = 0.0,
+        name: str = "lathe",
+        radial_jitter: list[float] | None = None,
+    ) -> int:
         """Revolves (r, z) points around Z. Ends with r == 0 become poles; other ends are capped.
         `swatch` may be one name or one name per profile segment. `radial_jitter` scales each
         angular column (len == sides) for organic silhouettes."""
@@ -179,8 +203,8 @@ class Mesh:
         d = depth / 2
         v: list[Vec] = [(x, d, z) for x, z in polygon] + [(x, -d, z) for x, z in polygon]
         f: list[tuple[tuple[int, ...], str]] = [
-            (tuple(range(n, 2 * n)), _sw(swatch, "front")),          # -Y face, CCW seen from -Y
-            (tuple(reversed(range(n))), _sw(swatch, "back")),         # +Y face
+            (tuple(range(n, 2 * n)), _sw(swatch, "front")),  # -Y face, CCW seen from -Y
+            (tuple(reversed(range(n))), _sw(swatch, "back")),  # +Y face
         ]
         for i in range(n):
             j = (i + 1) % n
@@ -234,7 +258,7 @@ class Mesh:
         return sum(len(f.verts) - 2 for f in self.faces)
 
     def bounds(self) -> tuple[Vec, Vec]:
-        xs, ys, zs = zip(*self.verts)
+        xs, ys, zs = zip(*self.verts, strict=True)
         return (min(xs), min(ys), min(zs)), (max(xs), max(ys), max(zs))
 
     def translate(self, d: Vec) -> None:

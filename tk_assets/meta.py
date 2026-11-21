@@ -1,4 +1,5 @@
 """Generator contract of R5 §3: Params (validated parameters), AssetMeta and Context."""
+
 from __future__ import annotations
 
 import dataclasses
@@ -47,12 +48,12 @@ class Params:
 
 @dataclass(frozen=True)
 class AssetMeta:
-    id: str                      # e.g. "NAT_tree_pine"
-    kit: str                     # NAT | SIE | CMP
-    kind: str                    # prop | module
-    size: str                    # small | medium | large | module (budget class)
+    id: str  # e.g. "NAT_tree_pine"
+    kit: str  # NAT | SIE | CMP
+    kind: str  # prop | module
+    size: str  # small | medium | large | module (budget class)
     tags: tuple[str, ...] = ()
-    collision: str = "box"       # box | capsule | hull
+    collision: str = "box"  # box | capsule | hull
     open_parts_ok: bool = False  # declares one-sided cards (leaves, cloth, water)
     title: str = ""
 

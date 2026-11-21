@@ -5,6 +5,7 @@ The repair doubles stray backslashes (a shell layer sometimes eats one of `\\`),
 corruption seen so far (devlog E005/E007).
 Usage: python -I tools/devlog-lint.py [--fix]
 """
+
 import json
 import pathlib
 import re
@@ -12,8 +13,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STRAY = re.compile(r'\\(?!["\\/bfnrtu])')
-REQUIRED = {"session": ["id", "start", "end", "minutes"], "error": ["id", "at", "category", "detected_by", "minutes_to_fix"],
-            "phase": ["phase", "start", "end"], "ci": ["at", "target", "conclusion"]}
+REQUIRED = {
+    "session": ["id", "start", "end", "minutes"],
+    "error": ["id", "at", "category", "detected_by", "minutes_to_fix"],
+    "phase": ["phase", "start", "end"],
+    "ci": ["at", "target", "conclusion"],
+}
 
 
 def main() -> int:

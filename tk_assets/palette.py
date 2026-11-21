@@ -3,6 +3,7 @@ vertical gradient from hex_top to hex_bottom. Faces sample a cell at a tone row 
 normal (up-facing faces light, sides mid, down-facing dark), always 4 px inside the cell, so no
 colour bleeds into a neighbour and swapping the atlas recolours the whole pack.
 """
+
 from __future__ import annotations
 
 import json
@@ -14,8 +15,8 @@ from pathlib import Path
 CELL = 16
 GRID = 16
 SIZE = CELL * GRID
-TONE_ROWS = {"top": 4, "side": 8, "bottom": 12}   # pixel row inside the cell (from its top)
-MARGIN = 3                                        # validation: UVs must stay this far inside the cell
+TONE_ROWS = {"top": 4, "side": 8, "bottom": 12}  # pixel row inside the cell (from its top)
+MARGIN = 3  # validation: UVs must stay this far inside the cell
 
 
 @dataclass(frozen=True)
@@ -37,7 +38,7 @@ class Palette:
             raise ValueError(f"palette {name}: duplicate swatch names")
 
     @classmethod
-    def load(cls, path: str | Path) -> "Palette":
+    def load(cls, path: str | Path) -> Palette:
         d = json.loads(Path(path).read_text(encoding="utf-8"))
         return cls(d["name"], [Swatch(i, s["name"], s["hex_top"], s["hex_bottom"]) for i, s in enumerate(d["swatches"])])
 
@@ -106,5 +107,5 @@ def _hex(h: str) -> tuple[int, int, int]:
 def _png(w: int, h: int, raw: bytes) -> bytes:
     def chunk(t: bytes, data: bytes) -> bytes:
         return struct.pack(">I", len(data)) + t + data + struct.pack(">I", zlib.crc32(t + data) & 0xFFFFFFFF)
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
-            + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")

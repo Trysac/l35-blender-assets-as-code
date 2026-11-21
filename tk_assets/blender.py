@@ -1,6 +1,7 @@
 """Blender side of the pipeline (import only inside Blender): Mesh -> bpy object with palette UVs,
 collision, glTF/FBX export and Workbench previews. Nothing here changes geometry, so the
 geometry hash of tk_assets.mesh stays the determinism reference (R5 §3.1)."""
+
 from __future__ import annotations
 
 import math
@@ -21,7 +22,7 @@ def reset_scene() -> None:
     bpy.context.preferences.filepaths.use_scripts_auto_execute = False
 
 
-def palette_material(atlas: Path) -> "bpy.types.Material":
+def palette_material(atlas: Path) -> bpy.types.Material:
     mat = bpy.data.materials.get("M_TrysacPalette")
     if mat:
         return mat
@@ -41,12 +42,12 @@ def palette_material(atlas: Path) -> "bpy.types.Material":
     return mat
 
 
-def to_object(mesh: Mesh, name: str, pal: Palette, mat) -> "bpy.types.Object":
+def to_object(mesh: Mesh, name: str, pal: Palette, mat) -> bpy.types.Object:
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(v) for v in mesh.verts], [], [f.verts for f in mesh.faces])
     me.update()
     uv = me.uv_layers.new(name="UVMap")
-    for poly, f in zip(me.polygons, mesh.faces):
+    for poly, f in zip(me.polygons, mesh.faces, strict=True):
         u, v = pal.uv(f.swatch, tone_for_normal(poly.normal.z))
         for li in poly.loop_indices:
             uv.data[li].uv = (u, v)
@@ -63,6 +64,7 @@ def collision_mesh(mesh: Mesh, kind: str) -> Mesh:
     (x0, y0, z0), (x1, y1, z1) = mesh.bounds()
     c = Mesh()
     from .mesh import Xf
+
     if kind == "box":
         c.box((max(x1 - x0, 0.02), max(y1 - y0, 0.02), max(z1 - z0, 0.02)), "black", Xf(at=((x0 + x1) / 2, (y0 + y1) / 2, z0)), name="collision")
     else:
@@ -71,7 +73,7 @@ def collision_mesh(mesh: Mesh, kind: str) -> Mesh:
     return c
 
 
-def collision_object(mesh: Mesh, name: str) -> "bpy.types.Object":
+def collision_object(mesh: Mesh, name: str) -> bpy.types.Object:
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(v) for v in mesh.verts], [], [f.verts for f in mesh.faces])
     me.update()
@@ -91,20 +93,41 @@ def select_only(objs) -> None:
 def export_glb(objs, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     select_only(objs)
-    bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True, export_apply=True,
-                              export_yup=True, export_cameras=False, export_lights=False, export_animations=False,
-                              export_extras=False, export_texcoords=True, export_normals=True)
+    bpy.ops.export_scene.gltf(
+        filepath=str(path),
+        export_format="GLB",
+        use_selection=True,
+        export_apply=True,
+        export_yup=True,
+        export_cameras=False,
+        export_lights=False,
+        export_animations=False,
+        export_extras=False,
+        export_texcoords=True,
+        export_normals=True,
+    )
 
 
 def export_fbx(objs, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     select_only(objs)
-    bpy.ops.export_scene.fbx(filepath=str(path), use_selection=True, global_scale=1.0, apply_unit_scale=True,
-                             apply_scale_options="FBX_SCALE_UNITS", mesh_smooth_type="FACE", use_mesh_modifiers=True,
-                             path_mode="COPY", embed_textures=True, bake_anim=False, axis_forward="-Y", axis_up="Z")
+    bpy.ops.export_scene.fbx(
+        filepath=str(path),
+        use_selection=True,
+        global_scale=1.0,
+        apply_unit_scale=True,
+        apply_scale_options="FBX_SCALE_UNITS",
+        mesh_smooth_type="FACE",
+        use_mesh_modifiers=True,
+        path_mode="COPY",
+        embed_textures=True,
+        bake_anim=False,
+        axis_forward="-Y",
+        axis_up="Z",
+    )
 
 
-def setup_preview(size: int) -> "bpy.types.Object":
+def setup_preview(size: int) -> bpy.types.Object:
     sc = bpy.context.scene
     sc.render.engine = "BLENDER_WORKBENCH"
     sc.render.resolution_x = sc.render.resolution_y = size

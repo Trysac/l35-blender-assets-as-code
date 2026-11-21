@@ -1,9 +1,9 @@
 """NAT_tree_quenua — stylised high-altitude tree: twisted multi-stem trunk, flat wide canopy."""
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
-from tk_assets import AssetMeta, Mesh, Params, Xf, rng_field
-from tk_assets.shapes import cyl, slab, lobes, plank_row, ground_base, heightfield, block
+from tk_assets import AssetMeta, Mesh, Params, rng_field
+from tk_assets.shapes import cyl, ground_base, lobes
 
 
 @dataclass(frozen=True)

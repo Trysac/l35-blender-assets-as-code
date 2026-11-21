@@ -1,0 +1,27 @@
+[project]
+name = "tk-assets"
+version = "1.0.0"
+description = "Trysac Low-Poly Sampler: assets as code for Blender"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["tk_assets"]
+omit = ["tk_assets/blender.py"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+extend-exclude = [".tools", "dist", "node_modules", "site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# Every generator opens its stream with `rng = ctx.rng(seed)` (contract, R5 §3) even when it draws nothing yet.
+"generators/**" = ["F841", "E501"]

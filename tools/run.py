@@ -8,6 +8,7 @@ objects with palette UVs, add the UCX collision, export glb (one per LOD) and FB
 render the Workbench preview, and write dist/manifest.json (asset-manifest.v1). Serial on purpose
 (low-power laptop). Exits 1 if any variant fails a check.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -31,7 +32,7 @@ def sha256(path: Path) -> str:
 
 
 def args() -> dict:
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     a = {"cmd": argv[0] if argv else "build-all", "only": None, "variant": None, "previews": True, "turntable": False, "out": "dist"}
     i = 1
     while i < len(argv):
@@ -133,8 +134,20 @@ def main() -> int:
             print(f"ok   {vid}  tris={[m.tris() for m in lods]}")
     out.mkdir(parents=True, exist_ok=True)
     ordered = [entries[k] for k in sorted(entries)]
-    manifest_path.write_text(json.dumps({"schema": "asset-manifest.v1", "pack": "TrysacLowPolySampler", "version": GENERATOR_VERSION,
-                                         "assets": ordered}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    # Determinism across interpreters (R5 §3.1): Blender's Python must reproduce tests/hashes.json.
+    recorded_path = ROOT / "tests" / "hashes.json"
+    if recorded_path.exists():
+        recorded = json.loads(recorded_path.read_text(encoding="utf-8"))
+        for e in ordered:
+            key = f"{e['asset']}/{e['variant']}"
+            if key in recorded and recorded[key] != e["geometry_hash_lods"]:
+                failures += 1
+                print(f"FAIL {e['id']}: geometry hash differs from tests/hashes.json inside Blender")
+    manifest_path.write_text(
+        json.dumps({"schema": "asset-manifest.v1", "pack": "TrysacLowPolySampler", "version": GENERATOR_VERSION, "assets": ordered}, indent=1) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     print(f"built {len(ordered)} variants in {time.time() - t0:.1f} s, {failures} failing")
     return 1 if failures else 0
 
@@ -142,6 +155,7 @@ def main() -> int:
 def bpy_scene_turntable(cam, mesh, stem: Path, obj) -> None:
     """24-frame turntable at 256 px (frames assembled into an APNG by tools/apng.py)."""
     import bpy  # type: ignore[import-not-found]
+
     sc = bpy.context.scene
     sc.render.resolution_x = sc.render.resolution_y = 256
     stem.mkdir(parents=True, exist_ok=True)
@@ -157,6 +171,7 @@ if __name__ == "__main__":
         code = main()
     except Exception as e:  # noqa: BLE001 — report and fail the Blender process
         import traceback
+
         traceback.print_exc()
         print(f"error: {e}", file=sys.stderr)
         code = 1

@@ -1,9 +1,9 @@
 """CMP_campfire — stone ring, crossed logs and low-poly flames."""
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 from tk_assets import AssetMeta, Mesh, Params, Xf, rng_field
-from tk_assets.shapes import block, centre_base, cyl, gable, ground_base, plank_row, slab
+from tk_assets.shapes import centre_base, cyl, ground_base
 
 
 @dataclass(frozen=True)

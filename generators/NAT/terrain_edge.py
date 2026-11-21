@@ -1,9 +1,8 @@
 """NAT_terrain_edge — grass tile whose +Y side rolls down to bare soil (terrain border)."""
 from dataclasses import dataclass
-import math
 
-from tk_assets import AssetMeta, Mesh, Params, Xf, rng_field
-from tk_assets.shapes import cyl, slab, lobes, plank_row, ground_base, heightfield, block
+from tk_assets import AssetMeta, Mesh, Params, rng_field
+from tk_assets.shapes import heightfield
 
 
 @dataclass(frozen=True)

@@ -1,9 +1,8 @@
 """CMP_entrance_arch — 2 m camp entrance: two log posts, a crossbar and a hanging board."""
 from dataclasses import dataclass
-import math
 
-from tk_assets import AssetMeta, Mesh, Params, Xf, rng_field
-from tk_assets.shapes import block, centre_base, cyl, gable, ground_base, plank_row, slab
+from tk_assets import AssetMeta, Mesh, Params, rng_field
+from tk_assets.shapes import cyl, ground_base, slab
 
 
 @dataclass(frozen=True)

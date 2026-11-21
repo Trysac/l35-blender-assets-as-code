@@ -2,6 +2,7 @@
 
 Generators never use Python's `random`: every draw comes from `Pcg32.for_asset(seed, asset_id)`.
 """
+
 from __future__ import annotations
 
 MASK64 = (1 << 64) - 1
@@ -38,7 +39,7 @@ class Pcg32:
         self._step()
 
     @classmethod
-    def for_asset(cls, seed: int, asset_id: str) -> "Pcg32":
+    def for_asset(cls, seed: int, asset_id: str) -> Pcg32:
         """One stream per (seed, asset id) — R4 §3.1 with the asset id as generator id."""
         if not 0 <= seed <= MASK64:
             raise ValueError("seed must be an unsigned 64-bit integer")

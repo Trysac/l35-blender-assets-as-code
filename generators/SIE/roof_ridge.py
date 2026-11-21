@@ -1,9 +1,8 @@
 """SIE_roof_ridge — 2 m ridge cap: two short slopes meeting at the top."""
 from dataclasses import dataclass
-import math
 
 from tk_assets import AssetMeta, Mesh, Params, Xf, rng_field
-from tk_assets.shapes import block, centre_base, cyl, gable, ground_base, plank_row, slab, wall_with_opening
+from tk_assets.shapes import cyl, gable, slab
 
 
 @dataclass(frozen=True)

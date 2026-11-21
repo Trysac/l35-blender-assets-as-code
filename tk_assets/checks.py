@@ -1,6 +1,7 @@
 """Geometry checks of R5 §6 that need no Blender: degenerate faces, loose vertices, watertight and
 outward-facing closed parts, pivot, budgets and modular grid fit. Each check returns a list of
 human-readable problems (empty = pass)."""
+
 from __future__ import annotations
 
 import math
@@ -9,8 +10,8 @@ from collections import Counter
 from .mesh import Mesh
 from .meta import AssetMeta
 
-EPS_AREA = 1e-7      # m²
-GRID_TOL = 0.0005    # 0.5 mm (R5 §5)
+EPS_AREA = 1e-7  # m²
+GRID_TOL = 0.0005  # 0.5 mm (R5 §5)
 
 
 def _sub(a, b):
@@ -136,5 +137,11 @@ def budget(tris: int, limit: int | None, label: str) -> list[str]:
 
 
 def all_checks(m: Mesh, meta: AssetMeta) -> list[str]:
-    return (degenerate_faces(m) + loose_vertices(m) + closed_parts(m, meta.open_parts_ok)
-            + pivot(m, meta) + grid_fit(m, meta) + budget(m.tris(), meta.budget[0], "LOD0"))
+    return (
+        degenerate_faces(m)
+        + loose_vertices(m)
+        + closed_parts(m, meta.open_parts_ok)
+        + pivot(m, meta)
+        + grid_fit(m, meta)
+        + budget(m.tris(), meta.budget[0], "LOD0")
+    )

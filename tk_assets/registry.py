@@ -1,6 +1,7 @@
 """Discovers generators (generators/<KIT>/<asset>.py) and their published variants
 (<asset>.variants.yaml, written in the JSON subset of YAML so no YAML library is needed inside
 Blender's Python — ADR-0003)."""
+
 from __future__ import annotations
 
 import importlib.util

@@ -1,14 +1,15 @@
 """Contact sheet of previews (run inside Blender: it bundles numpy and can read/write PNG).
 
-  blender -b --factory-startup -P tools/contact_sheet.py -- <previews-dir> <out.png> [cell=160] [cols=8] [filter]
+blender -b --factory-startup -P tools/contact_sheet.py -- <previews-dir> <out.png> [cell=160] [cols=8] [filter]
 """
+
 import sys
 from pathlib import Path
 
 import bpy  # type: ignore[import-not-found]
 import numpy as np  # type: ignore[import-not-found]
 
-argv = sys.argv[sys.argv.index("--") + 1:]
+argv = sys.argv[sys.argv.index("--") + 1 :]
 src, out = Path(argv[0]).resolve(), Path(argv[1]).resolve()
 cell = int(argv[2]) if len(argv) > 2 else 160
 cols = int(argv[3]) if len(argv) > 3 else 8
@@ -24,7 +25,7 @@ for k, f in enumerate(files):
     small = px[::step, ::step][:cell, :cell]
     r, c = divmod(k, cols)
     y0 = (rows - 1 - r) * cell
-    sheet[y0:y0 + small.shape[0], c * cell:c * cell + small.shape[1]] = small
+    sheet[y0 : y0 + small.shape[0], c * cell : c * cell + small.shape[1]] = small
     bpy.data.images.remove(img)
 res = bpy.data.images.new("sheet", cols * cell, rows * cell, alpha=True)
 res.pixels = sheet.ravel()

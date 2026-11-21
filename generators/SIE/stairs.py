@@ -1,9 +1,8 @@
 """SIE_stairs — straight stone stair, 2 m wide and 4 m long, climbing one 3 m storey."""
 from dataclasses import dataclass
-import math
 
-from tk_assets import AssetMeta, Mesh, Params, Xf, rng_field
-from tk_assets.shapes import block, centre_base, cyl, gable, ground_base, plank_row, slab, wall_with_opening
+from tk_assets import AssetMeta, Mesh, Params, rng_field
+from tk_assets.shapes import slab
 
 
 @dataclass(frozen=True)

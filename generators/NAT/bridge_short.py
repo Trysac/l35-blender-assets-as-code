@@ -1,9 +1,8 @@
 """NAT_bridge_short — 2 x 4 m footbridge: two log beams, planks, posts and rails."""
 from dataclasses import dataclass
-import math
 
-from tk_assets import AssetMeta, Mesh, Params, Xf, rng_field
-from tk_assets.shapes import cyl, slab, lobes, plank_row, ground_base, heightfield, block
+from tk_assets import AssetMeta, Mesh, Params, rng_field
+from tk_assets.shapes import cyl, ground_base, slab
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,26 @@
+{
+  "name": "trysac-lowpoly-sampler-gallery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 23500 --strictPort",
+    "build": "node scripts/prepare.mjs && tsc --noEmit && vite build",
+    "check": "node scripts/prepare.mjs && tsc --noEmit",
+    "test": "vitest run --maxWorkers=2",
+    "e2e": "playwright test --workers=1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "dependencies": {
+    "@google/model-viewer": "^4.4.0"
+  }
+}

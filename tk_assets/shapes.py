@@ -1,4 +1,5 @@
 """Reusable low-poly parts built on tk_assets.mesh (pure Python, deterministic)."""
+
 from __future__ import annotations
 
 import math
@@ -32,8 +33,9 @@ def gable(m: Mesh, width: float, depth: float, rise: float, swatch, xf: Xf | Non
     return m.extrude([(-w, 0.0), (w, 0.0), (0.0, rise)], depth, swatch, xf, name=name)
 
 
-def wall_with_opening(m: Mesh, x0: float, x1: float, thickness: float, height: float, hole_x0: float, hole_x1: float,
-                      hole_z0: float, hole_z1: float, swatch, name: str = "wall") -> None:
+def wall_with_opening(
+    m: Mesh, x0: float, x1: float, thickness: float, height: float, hole_x0: float, hole_x1: float, hole_z0: float, hole_z1: float, swatch, name: str = "wall"
+) -> None:
     """Wall along X (y from 0 to thickness) with a rectangular opening, made of up to 4 boxes."""
     if hole_x0 > x0:
         slab(m, x0, 0.0, 0.0, hole_x0, thickness, height, swatch, name + "_l")
@@ -52,11 +54,19 @@ def lobes(m: Mesh, rng, centre, radius: float, count: int, swatches: list[str], 
         d = radius * (0.45 if count > 1 else 0.0) * rng.uniform(0.7, 1.1)
         r = radius * rng.uniform(0.62, 0.8) if count > 1 else radius
         z = centre[2] + rng.uniform(-0.15, 0.25) * radius
-        m.blob((r, r, r * squash), swatches[k % len(swatches)], rng,
-               Xf(at=(centre[0] + d * math.cos(a), centre[1] + d * math.sin(a), z - r * squash)), detail=detail, name=f"{name}{k}")
+        m.blob(
+            (r, r, r * squash),
+            swatches[k % len(swatches)],
+            rng,
+            Xf(at=(centre[0] + d * math.cos(a), centre[1] + d * math.sin(a), z - r * squash)),
+            detail=detail,
+            name=f"{name}{k}",
+        )
 
 
-def plank_row(m: Mesh, x0: float, x1: float, y0: float, y1: float, z: float, thick: float, n: int, swatches: list[str], gap: float = 0.02, name: str = "plank") -> None:
+def plank_row(
+    m: Mesh, x0: float, x1: float, y0: float, y1: float, z: float, thick: float, n: int, swatches: list[str], gap: float = 0.02, name: str = "plank"
+) -> None:
     """n planks across X between y0 and y1, top at z."""
     w = (x1 - x0 - gap * (n - 1)) / n
     for i in range(n):
@@ -75,6 +85,7 @@ def ground_base(m: Mesh, mesh_after_build: Mesh | None = None) -> None:
 def centre_base(m: Mesh) -> None:
     """Moves a prop so the centre of its ground contact is at x = y = 0."""
     from .checks import base_centre
+
     cx, cy = base_centre(m)
     m.translate((-cx, -cy, 0.0))
 
