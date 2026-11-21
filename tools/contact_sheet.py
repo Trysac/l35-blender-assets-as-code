@@ -30,6 +30,6 @@ for k, f in enumerate(files):
 res = bpy.data.images.new("sheet", cols * cell, rows * cell, alpha=True)
 res.pixels = sheet.ravel()
 res.filepath_raw = str(out)
-res.file_format = "PNG"
+res.file_format = "WEBP" if out.suffix == ".webp" else "PNG"
 res.save()
 print(f"contact sheet: {len(files)} previews -> {out}")

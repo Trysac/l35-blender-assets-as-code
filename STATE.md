@@ -1,0 +1,26 @@
+# Trysac Low-Poly Sampler — state
+
+Last update: 2026-11-21 (v1.0.0: 64 assets, 192 variants, Godot verified, gallery; private repository)
+Phase: F6 — v1.0.0 built and validated; waiting on Miguel for style review, engines and publishing
+
+## Waiting on Miguel
+- Style review of 10 random captures, target >= 4/5 (since 2026-11-21; ref odd/tasks/b5-release.md T5)
+- Silhouette references for R5 §8 (since 2026-11-21; ref odd/tasks/b5-release.md T6)
+- Unity 6 URP and UE 5.8 import on the engine runner (since 2026-11-21; ref odd/tasks/b4-engines.md T3, T4)
+- Cloudflare token + domain to deploy the gallery (since 2026-11-21; ref odd/tasks/b4-engines.md T6)
+- Repository visibility and store listings (itch.io, Fab, Asset Store) (since 2026-11-21; ref odd/tasks/b5-release.md T7)
+
+## Blocked
+none
+
+## Next step
+- Miguel: docs/handoff/miguel-checklist.md (reviews first, then engines and publishing).
+
+## Blocks
+| Block | Content | Status | Verify |
+|---|---|---|---|
+| B1 | tk_assets, palette, checks, pipeline, validation | done | `node tools/task.mjs test` |
+| B2 | NAT kit: 22 assets | done (66 variants) | `python tools/cli.py check` |
+| B3 | SIE and CMP kits: 42 assets | done (126 variants) | `python tools/cli.py check` |
+| B4 | Engine exporters, Godot import test, release zips | done (Unity/Unreal verification needs-miguel) | `node tools/task.mjs godot` |
+| B5 | Sample scenes, gallery, docs, reviews, v1.0.0 | done | `node tools/task.mjs ci` |
