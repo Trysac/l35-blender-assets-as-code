@@ -1,0 +1,4 @@
+#!/bin/sh
+# Local quality gate (protocol §3.4): `make ci` must be green before anything is pushed.
+# Installed by `node tools/task.mjs setup` (git config core.hooksPath .githooks).
+exec node "$(git rev-parse --show-toplevel)/tools/task.mjs" ci

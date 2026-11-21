@@ -81,7 +81,9 @@ def main() -> int:
     imp = subprocess.run([str(exe), "--headless", "--path", str(proj), "--import"], capture_output=True, text=True, env=env, timeout=900, check=False)
     log = imp.stdout + imp.stderr
     errors = [l for l in log.splitlines() if "ERROR" in l]
-    run = subprocess.run([str(exe), "--headless", "--path", str(proj), "--script", "res://smoke.gd"], capture_output=True, text=True, env=env, timeout=600, check=False)
+    run = subprocess.run(
+        [str(exe), "--headless", "--path", str(proj), "--script", "res://smoke.gd"], capture_output=True, text=True, env=env, timeout=600, check=False
+    )
     out = run.stdout + run.stderr
     for line in out.splitlines():
         if line.startswith("SMOKE") or "ERROR" in line:

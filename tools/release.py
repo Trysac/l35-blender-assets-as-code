@@ -57,7 +57,7 @@ def godot_scene(scene: dict) -> str:
     """Godot 4 .tscn instancing the pack glb files; Blender Z-up (x, y, z) -> Godot Y-up (x, z, -y)."""
     files = sorted({f"{p['asset']}_{p['variant']}" for p in scene["placements"]})
     ids = {f: k + 1 for k, f in enumerate(files)}
-    lines = [f'[gd_scene load_steps={len(files) + 1} format=3]', ""]
+    lines = [f"[gd_scene load_steps={len(files) + 1} format=3]", ""]
     for f, k in ids.items():
         lines.append(f'[ext_resource type="PackedScene" path="res://TrysacSampler/Models/SM_{f}.glb" id="{k}"]')
     lines += ["", f'[node name="{scene["scene"].title()}" type="Node3D"]', ""]
