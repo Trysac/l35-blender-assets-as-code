@@ -1,0 +1,163 @@
+"""Entry point inside Blender (R5 §3):
+
+  blender -b --factory-startup --python-exit-code 1 -P tools/run.py -- build-all [--only ID] [--variant V]
+          [--no-previews] [--turntable] [--out dist]
+
+For every published variant: build LODs (pure Python), run the geometry checks, convert to Blender
+objects with palette UVs, add the UCX collision, export glb (one per LOD) and FBX (all LODs + UCX),
+render the Workbench preview, and write dist/manifest.json (asset-manifest.v1). Serial on purpose
+(low-power laptop). Exits 1 if any variant fails a check.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tk_assets import GENERATOR_VERSION, checks  # noqa: E402
+from tk_assets import blender as tb  # noqa: E402
+from tk_assets.palette import Palette  # noqa: E402
+from tk_assets.registry import discover  # noqa: E402
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def args() -> dict:
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    a = {"cmd": argv[0] if argv else "build-all", "only": None, "variant": None, "previews": True, "turntable": False, "out": "dist"}
+    i = 1
+    while i < len(argv):
+        k = argv[i]
+        if k in ("--only", "--variant", "--out"):
+            a[k[2:]] = argv[i + 1]
+            i += 2
+            continue
+        if k == "--no-previews":
+            a["previews"] = False
+        elif k == "--turntable":
+            a["turntable"] = True
+        else:
+            a["only"] = k  # `build NAT_tree_pine`
+        i += 1
+    return a
+
+
+def main() -> int:
+    a = args()
+    out = ROOT / a["out"]
+    pal = Palette.load(ROOT / "palette" / "default.json")
+    atlas = ROOT / "palette" / "T_Palette_256.png"
+    atlas.write_bytes(pal.atlas_png())
+    assets = discover(only=a["only"])
+    if not assets:
+        print(f"no asset matches {a['only']}", file=sys.stderr)
+        return 1
+    manifest_path = out / "manifest.json"
+    entries = {e["id"]: e for e in json.loads(manifest_path.read_text(encoding="utf-8"))["assets"]} if manifest_path.exists() and a["only"] else {}
+    failures = 0
+    t0 = time.time()
+    for asset in assets:
+        for v in asset.variants:
+            if a["variant"] and v.name != a["variant"]:
+                continue
+            vid = f"{asset.meta.mesh_name}_{v.name}"
+            lods = asset.lods(v)
+            problems = checks.all_checks(lods[0], asset.meta)
+            for k, m in enumerate(lods[1:], start=1):
+                problems += [f"LOD{k}: {p}" for p in checks.degenerate_faces(m) + checks.closed_parts(m, asset.meta.open_parts_ok)]
+                problems += checks.budget(m.tris(), asset.meta.budget[k], f"LOD{k}")
+            if problems:
+                failures += 1
+                print(f"FAIL {vid}: " + "; ".join(problems[:6]))
+            tb.reset_scene()
+            mat = tb.palette_material(atlas)
+            objs = []
+            for k, m in enumerate(lods):
+                name = vid if len(lods) == 1 else f"{vid}_LOD{k}"
+                objs.append(tb.to_object(m, name, pal, mat))
+            col_mesh = tb.collision_mesh(lods[0], asset.meta.collision)
+            ucx = tb.collision_object(col_mesh, f"UCX_{vid}_00")
+            files = {}
+            for k, o in enumerate(objs):
+                p = out / "glb" / (f"{vid}.glb" if k == 0 else f"{vid}_LOD{k}.glb")
+                tb.export_glb([o], p)
+                files[p.relative_to(out).as_posix()] = sha256(p)
+            fbx = out / "fbx" / f"{vid}.fbx"
+            tb.export_fbx(objs + [ucx], fbx)
+            files[fbx.relative_to(out).as_posix()] = sha256(fbx)
+            if a["previews"]:
+                for o in objs[1:] + [ucx]:
+                    o.hide_render = True
+                cam = tb.setup_preview(512)
+                tb.frame_camera(cam, lods[0])
+                prev = out / "previews" / f"{vid}.png"
+                tb.render(prev)
+                files[prev.relative_to(out).as_posix()] = sha256(prev)
+                if a["turntable"]:
+                    bpy_scene_turntable(cam, lods[0], out / "previews" / f"{vid}_turn", objs[0])
+            (x0, y0, z0), (x1, y1, z1) = lods[0].bounds()
+            entries[vid] = {
+                "schema": "asset-manifest.v1",
+                "id": vid,
+                "asset": asset.meta.id,
+                "title": asset.meta.title or asset.meta.id,
+                "kit": asset.meta.kit,
+                "kind": asset.meta.kind,
+                "size_class": asset.meta.size,
+                "tags": list(asset.meta.tags),
+                "variant": v.name,
+                "params": asset.params(v).as_dict(),
+                "seed": v.seed,
+                "geometry_hash": lods[0].geometry_hash(),
+                "geometry_hash_lods": [m.geometry_hash() for m in lods],
+                "tris": [m.tris() for m in lods],
+                "budget": list(asset.meta.budget),
+                "bounds_m": [round(x1 - x0, 4), round(y1 - y0, 4), round(z1 - z0, 4)],
+                "pivot": "base-centre" if asset.meta.kind == "prop" else "corner",
+                "collision": {"kind": asset.meta.collision, "verts": len(col_mesh.verts), "name": f"UCX_{vid}_00"},
+                "files": files,
+                "blender_version": tb.blender_version(),
+                "generator_version": GENERATOR_VERSION,
+                "license": "MIT OR CC0-1.0",
+                "provenance": "procedural-code",
+                "checks": "pass" if not problems else "fail",
+            }
+            print(f"ok   {vid}  tris={[m.tris() for m in lods]}")
+    out.mkdir(parents=True, exist_ok=True)
+    ordered = [entries[k] for k in sorted(entries)]
+    manifest_path.write_text(json.dumps({"schema": "asset-manifest.v1", "pack": "TrysacLowPolySampler", "version": GENERATOR_VERSION,
+                                         "assets": ordered}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"built {len(ordered)} variants in {time.time() - t0:.1f} s, {failures} failing")
+    return 1 if failures else 0
+
+
+def bpy_scene_turntable(cam, mesh, stem: Path, obj) -> None:
+    """24-frame turntable at 256 px (frames assembled into an APNG by tools/apng.py)."""
+    import bpy  # type: ignore[import-not-found]
+    sc = bpy.context.scene
+    sc.render.resolution_x = sc.render.resolution_y = 256
+    stem.mkdir(parents=True, exist_ok=True)
+    for f in range(24):
+        obj.rotation_euler = (0.0, 0.0, 2 * math.pi * f / 24)
+        tb.render(stem / f"{f:02d}.png")
+    obj.rotation_euler = (0.0, 0.0, 0.0)
+    sc.render.resolution_x = sc.render.resolution_y = 512
+
+
+if __name__ == "__main__":
+    try:
+        code = main()
+    except Exception as e:  # noqa: BLE001 — report and fail the Blender process
+        import traceback
+        traceback.print_exc()
+        print(f"error: {e}", file=sys.stderr)
+        code = 1
+    sys.exit(code)

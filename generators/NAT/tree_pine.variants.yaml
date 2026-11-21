@@ -1,0 +1,5 @@
+{
+  "a": {"seed": 101, "params": {}},
+  "b": {"seed": 202, "params": {"height_m": 4.5, "tiers": 3}},
+  "c": {"seed": 303, "params": {"height_m": 8.0, "tiers": 5, "spread": 0.32}}
+}

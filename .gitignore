@@ -1,0 +1,17 @@
+.tools/
+dist/
+build/
+out/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+evidence/local/
+*.blend1
+.env
+.env.*
+!.env.example
+site/assets/
+site/catalog.json
