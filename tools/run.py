@@ -127,7 +127,7 @@ def main() -> int:
                 "files": files,
                 "blender_version": tb.blender_version(),
                 "generator_version": GENERATOR_VERSION,
-                "license": "MIT OR CC0-1.0",
+                "license": "CC0-1.0",
                 "provenance": "procedural-code",
                 "checks": "pass" if not problems else "fail",
             }

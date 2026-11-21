@@ -23,6 +23,14 @@ export const PINS = {
     hash: "e258e90a1ebc14798ad65b3426bc5f11f5e0e013541c61cc7c3ee9bbf4ca0ce6",
     strip: true,
   },
+  godot: {
+    // Engine smoke test of the Godot package (R5 §6): headless import of the sample scenes.
+    version: "4.7.2",
+    url: "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip",
+    algo: "sha512",
+    hash: "83decd58fdf67b9d657958a1ae6bf1929c20785315a81effe245874cdc57acb709bf868e00778a96984338c1b29dafdb453c6847747694621c6ecf5da2259993",
+    strip: false,
+  },
 };
 
 async function download(url, file) {
