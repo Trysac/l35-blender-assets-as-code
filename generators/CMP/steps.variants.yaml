@@ -1,0 +1,18 @@
+{
+ "a": {
+  "seed": 711,
+  "params": {}
+ },
+ "b": {
+  "seed": 712,
+  "params": {
+   "steps": 2
+  }
+ },
+ "c": {
+  "seed": 713,
+  "params": {
+   "steps": 4
+  }
+ }
+}

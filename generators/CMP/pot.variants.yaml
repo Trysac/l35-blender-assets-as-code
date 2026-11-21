@@ -1,0 +1,16 @@
+{
+ "a": {
+  "seed": 871,
+  "params": {}
+ },
+ "b": {
+  "seed": 872,
+  "params": {
+   "tripod": 0
+  }
+ },
+ "c": {
+  "seed": 873,
+  "params": {}
+ }
+}

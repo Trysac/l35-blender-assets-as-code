@@ -1,0 +1,16 @@
+{
+ "a": {
+  "seed": 881,
+  "params": {}
+ },
+ "b": {
+  "seed": 882,
+  "params": {
+   "blanket": 0
+  }
+ },
+ "c": {
+  "seed": 883,
+  "params": {}
+ }
+}

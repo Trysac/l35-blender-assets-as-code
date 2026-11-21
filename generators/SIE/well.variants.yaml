@@ -1,0 +1,18 @@
+{
+ "a": {
+  "seed": 611,
+  "params": {}
+ },
+ "b": {
+  "seed": 612,
+  "params": {
+   "roof": 0
+  }
+ },
+ "c": {
+  "seed": 613,
+  "params": {
+   "radius_m": 1.0
+  }
+ }
+}

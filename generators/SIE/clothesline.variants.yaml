@@ -1,0 +1,19 @@
+{
+ "a": {
+  "seed": 591,
+  "params": {}
+ },
+ "b": {
+  "seed": 592,
+  "params": {
+   "cloths": 2
+  }
+ },
+ "c": {
+  "seed": 593,
+  "params": {
+   "span_m": 2.9,
+   "cloths": 5
+  }
+ }
+}

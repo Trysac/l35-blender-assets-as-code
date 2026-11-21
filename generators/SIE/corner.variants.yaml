@@ -1,0 +1,18 @@
+{
+ "a": {
+  "seed": 341,
+  "params": {}
+ },
+ "b": {
+  "seed": 342,
+  "params": {
+   "stones": 4
+  }
+ },
+ "c": {
+  "seed": 343,
+  "params": {
+   "stones": 8
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "a": {
+  "seed": 841,
+  "params": {}
+ },
+ "b": {
+  "seed": 842,
+  "params": {
+   "lying": 1
+  }
+ },
+ "c": {
+  "seed": 843,
+  "params": {
+   "height_m": 1.05
+  }
+ }
+}

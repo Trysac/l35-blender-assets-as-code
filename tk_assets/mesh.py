@@ -184,7 +184,7 @@ class Mesh:
         ]
         for i in range(n):
             j = (i + 1) % n
-            f.append(((i, j, n + j, n + i)[::-1], _sw(swatch, "side")))
+            f.append(((i, j, n + j, n + i), _sw(swatch, "side")))
         return self._add(v, f, xf, name)
 
     def blob(self, radii: Vec, swatch: str, rng, xf: Xf | None = None, detail: int = 1, jitter: float = 0.12, name: str = "blob") -> int:

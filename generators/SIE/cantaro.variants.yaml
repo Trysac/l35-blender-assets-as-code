@@ -1,0 +1,18 @@
+{
+ "a": {
+  "seed": 531,
+  "params": {}
+ },
+ "b": {
+  "seed": 532,
+  "params": {
+   "glaze": 1
+  }
+ },
+ "c": {
+  "seed": 533,
+  "params": {
+   "height_m": 0.78
+  }
+ }
+}

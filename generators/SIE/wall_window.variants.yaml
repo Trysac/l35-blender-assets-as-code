@@ -1,0 +1,19 @@
+{
+ "a": {
+  "seed": 321,
+  "params": {}
+ },
+ "b": {
+  "seed": 322,
+  "params": {
+   "plaster": 1,
+   "shutters": 0
+  }
+ },
+ "c": {
+  "seed": 323,
+  "params": {
+   "plinth_tone": 1
+  }
+ }
+}

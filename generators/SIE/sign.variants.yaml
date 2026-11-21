@@ -1,0 +1,18 @@
+{
+ "a": {
+  "seed": 601,
+  "params": {}
+ },
+ "b": {
+  "seed": 602,
+  "params": {
+   "board_w": 0.5
+  }
+ },
+ "c": {
+  "seed": 603,
+  "params": {
+   "board_w": 1.0
+  }
+ }
+}

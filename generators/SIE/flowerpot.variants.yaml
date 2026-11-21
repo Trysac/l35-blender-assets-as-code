@@ -1,0 +1,20 @@
+{
+ "a": {
+  "seed": 521,
+  "params": {}
+ },
+ "b": {
+  "seed": 522,
+  "params": {
+   "colour": 1,
+   "size": 0.8
+  }
+ },
+ "c": {
+  "seed": 523,
+  "params": {
+   "colour": 2,
+   "size": 1.3
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "a": {
+  "seed": 301,
+  "params": {}
+ },
+ "b": {
+  "seed": 302,
+  "params": {
+   "tone": 1
+  }
+ },
+ "c": {
+  "seed": 303,
+  "params": {
+   "tone": 0
+  }
+ }
+}
