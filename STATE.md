@@ -1,6 +1,6 @@
 # Trysac Low-Poly Sampler — state
 
-Last update: 2026-11-21 (v1.0.1: gallery UI/UX audit fixes, see docs/reviews/ux-audit-2026-11-21.md; private repository)
+Last update: 2026-11-22 (v1.0.2: gallery live at https://lowpoly.josemiguelgomez.dev; private repository)
 Phase: F6 — v1.0.0 built and validated; waiting on Miguel for style review, engines and publishing
 
 ## Waiting on Miguel

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2] — 2026-11-22
+Gallery deployed. Assets, scripts and hashes unchanged.
+### Added
+- Live gallery at https://lowpoly.josemiguelgomez.dev (Cloudflare Pages project `lowpoly-sampler`),
+  linked from `portfolio.yaml` and the repository homepage.
+
 ## [1.0.1] — 2026-11-21
 UI/UX audit of the gallery ([report](docs/reviews/ux-audit-2026-11-21.md)). Assets, scripts and
 hashes unchanged.

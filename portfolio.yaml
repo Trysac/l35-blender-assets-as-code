@@ -11,7 +11,7 @@ period: { start: '2026-11', end: null }
 role: Technical artist and pipeline engineer
 stack: [python, blender, gltf, godot, unity, unreal, typescript, vite, model-viewer, pytest]
 links:
-  demo: null # needs-miguel: https://lowpoly.<PORTFOLIO_DOMAIN>
+  demo: https://lowpoly.josemiguelgomez.dev
   video: null
   caseStudy: hub
 problem: >-
