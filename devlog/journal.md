@@ -28,3 +28,4 @@
   pinned; Blender runs with `--offline-mode`. Lighthouse CLS fixed (100/100/100/100). Resolutions
   in `docs/reviews/`, deviations in ADR-0013, new needs-miguel rows (latest Blender, Resonar
   payload, Unreal Data Asset).
+- v1.0.3: Cloudflare Web Analytics enabled (cookieless, Miguel's decision). `site/public/_headers` allows the injected beacon (`script-src https://static.cloudflareinsights.com`) and its reports (`connect-src https://cloudflareinsights.com`). `node tools/task.mjs ci` green (13/13, 233 tests). A local site rebuild differed from the released gallery (`assets/scenes/forest.webp`), so the released v1.0.2 `site/dist` was redeployed with only `_headers` replaced.

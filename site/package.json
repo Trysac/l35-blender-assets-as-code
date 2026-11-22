@@ -1,7 +1,7 @@
 {
   "name": "trysac-lowpoly-sampler-gallery",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "license": "MIT",
   "scripts": {

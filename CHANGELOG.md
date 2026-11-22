@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3] — 2026-11-22
+Gallery CSP only. Assets, scripts and hashes unchanged.
+### Fixed
+- The gallery CSP (`site/public/_headers`) allows Cloudflare Web Analytics, the cookieless beacon that Cloudflare Pages
+  injects into every page: `script-src` adds `https://static.cloudflareinsights.com` and `connect-src` adds
+  `https://cloudflareinsights.com`. Nothing else is loosened. The released v1.0.2 gallery was redeployed with only
+  `_headers` replaced (no Blender 4.5 rebuild).
+
 ## [1.0.2] — 2026-11-22
 Gallery deployed. Assets, scripts and hashes unchanged.
 ### Added
