@@ -1,5 +1,20 @@
 # Handoff — what only Miguel can do
 
+## Estado: CERRADO EN CÓDIGO (2026-12-16)
+
+## Falta (Miguel)
+- [ ] Revisión de estilo de 10 capturas aleatorias (objetivo >= 4/5) y referencias de silueta — `odd/tasks/b5-release.md` T5, T6 — juicio visual de Miguel
+- [ ] Importar en Unity 6 URP y Unreal 5.8 — `odd/tasks/b4-engines.md` T3, T4 — requiere los motores, que no están en este PC
+- [ ] Cloudflare token y dominio para la galería — `make deploy` con `CLOUDFLARE_*` y `PORTFOLIO_DOMAIN` — credenciales y dominio de Miguel
+- [ ] Fichas de tienda (itch.io, Fab, Asset Store) — `odd/tasks/b5-release.md` T7 — cuentas de Miguel
+- [ ] Última Blender estable, payload de Resonar y plantilla Data Asset de Unreal — `odd/tasks/b5-release.md` T8, T10 — requiere Blender más nuevo y Unreal
+- [ ] Visibilidad: el repo es PÚBLICO y se deja así — `portfolio.yaml` ya dice `visibility: public` con `links.repo`; STATE.md decía 'private repository' (obsoleto) — cualquier cambio es decisión de Miguel
+- [ ] Revisión independiente (diff-reviewer) — la lanza el agente padre — un subagente no puede lanzar otros
+- [ ] CI Linux — ejecutar `make ci` en Linux — este PC no tiene WSL con Ubuntu
+- [ ] trivy — instalar y ejecutar `trivy fs .` — no está instalado en este PC
+- [ ] Lista de términos del empleador en el historial — buscar con la lista del `.env` del portafolio (no se lee) — solo Miguel la tiene (aquí solo se comprobó `utp` y emails distintos de Miguel)
+
+
 ## Reviews
 1. **Style review** (R5 §7): open 10 random previews from `dist/previews/` (or the gallery) and
    score them; target >= 4/5. Why: quality bar against Kenney/Quaternius (L35 §13).

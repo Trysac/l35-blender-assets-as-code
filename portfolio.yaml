@@ -11,6 +11,7 @@ period: { start: '2026-11', end: null }
 role: Technical artist and pipeline engineer
 stack: [python, blender, gltf, godot, unity, unreal, typescript, vite, model-viewer, pytest]
 links:
+  repo: https://github.com/Trysac/l35-blender-assets-as-code
   demo: https://lowpoly.josemiguelgomez.dev
   video: null
   caseStudy: hub
@@ -38,7 +39,7 @@ learnings:
   - Building geometry in pure Python made 3D assets testable and hashable without Blender.
   - A watertight and outward-normal check on every part caught a winding bug before any export.
   - Regenerating LODs from the same seed avoids the UV bleeding that edge-collapse decimation causes.
-visibility: private
+visibility: public
 draft: true
 commercial:
   name: Trysac Low-Poly Sampler

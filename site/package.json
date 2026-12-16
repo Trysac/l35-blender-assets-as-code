@@ -25,5 +25,8 @@
   },
   "dependencies": {
     "@google/model-viewer": "^4.4.0"
+  },
+  "overrides": {
+    "ws": ">=8.23.0 <9"
   }
 }

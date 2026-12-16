@@ -5,8 +5,7 @@ TASK := node tools/task.mjs
 .PHONY: help setup doctor lint test build validate godot release ci e2e eval report deploy clean
 
 help: ## List targets
-	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-10s %s
-", $$1, $$2}'
+	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-10s %s\n", $$1, $$2}'
 
 setup: ## Blender + Godot in .tools/, Python venv, site deps, pre-push hook
 	$(TASK) setup
