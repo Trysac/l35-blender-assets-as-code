@@ -7,7 +7,7 @@
 [![determinism](https://img.shields.io/badge/two%20builds-identical%20bytes-3f6f4a)](evidence/)
 [![license](https://img.shields.io/badge/models-CC0%20·%20code%20MIT-blue)](LICENSE-ASSETS)
 
-[Leer en español](README.es.md) · [Style guide](docs/style-guide.md) · [Generator contract](docs/generator-contract.md) · [Recipes for agents](docs/recipes/)
+[Leer en español](README.es.md) · [Gallery](https://lowpoly.josemiguelgomez.dev) · [Style guide](docs/style-guide.md) · [Generator contract](docs/generator-contract.md) · [Recipes for agents](docs/recipes/)
 
 ![Town square composed from a Seedworks floorplan](docs/img/scene-town.webp)
 
