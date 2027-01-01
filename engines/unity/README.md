@@ -8,5 +8,6 @@
 4. **Trysac → Build Sample Scene From JSON...** rebuilds `town`, `forest` or `camp` from
    `Scenes/*.scene.json` (the same placements as the Blender and Godot scenes).
 
-Status: the importer is written for Unity 6 URP but has not been run in a real Unity project
-yet (verification pending on the engine runner). Licence: models CC0, code MIT.
+Status: verified on 2027-01-01 in Unity 6000.3.27f1 with URP: 192 models with the right scale,
+axes, LODs and collider, and the 205 placements of `town`. Without a render pipeline the
+material falls back to the built-in `Standard` shader. Licence: models CC0, code MIT.

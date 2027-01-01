@@ -1,0 +1,27 @@
+{
+  "engine": "Unreal Engine 5.8.4",
+  "date": "2027-01-01",
+  "models": 192,
+  "checks": {
+    "axes_ok": 192,
+    "size_ok": 192,
+    "lods_ok": 192,
+    "triangles_ok": 192,
+    "one_convex_hull": 192,
+    "single_palette_material": 192,
+    "nanite_off": 192,
+    "town_placements_ok": "205/205"
+  },
+  "second_import_over_the_first": "same figures, no extra material slot",
+  "before_fix": {
+    "models_with_lods_and_hull_merged_into_lod0": 78,
+    "size_ok": 162,
+    "with_collision": 0,
+    "material": "WorldGridMaterial on every model",
+    "town_placements_ok": "153/205"
+  },
+  "known_limits": [
+    "SM_NAT_terrain_ramp_a LOD0 (glb) has 2 zero-area triangles in the side skirt; they draw nothing and come from collinear skirt vertices in the generator.",
+    "23 assets use a 16-vertex capsule hull as collision; it can stand up to 1.13 m away from the visible surface (SM_NAT_rock_large_c). This is the source design, not an import error."
+  ]
+}

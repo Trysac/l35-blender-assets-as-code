@@ -61,6 +61,8 @@ files.
 | Published variants passing geometry, UV, pivot, grid and budget checks | 192/192 | `make ci` |
 | Khronos glTF validator | 286 files, 0 errors, 0 warnings, 0 infos | `make validate` |
 | Real engine import (Godot 4.7.2, headless) | 192 models + 3 scenes, 0 errors | `make godot` |
+| Real engine import (Unity 6000.3.27f1, URP) | 192 models + `town` (205 placements), all correct | `evidence/2027-01-01/unity-6000.3.json` |
+| Real engine import (Unreal Engine 5.8.4) | 192 models + `town` (205 placements), all correct | `evidence/2027-01-01/unreal-5.8.json` |
 | Determinism (two clean builds) | identical geometry hashes and glb bytes | `evidence/*/determinism.json` |
 | Tests | 230 pytest (99 % of `tk_assets`) + 3 vitest + 4 Playwright (axe WCAG 2.2 AA) | `devlog/ci.jsonl` |
 | Full build (192 variants, exports, previews) | ≈ 36 s on a 4-core laptop CPU, no GPU | `devlog/ci.jsonl` |
@@ -81,7 +83,9 @@ cd site && npm run dev           # gallery on http://127.0.0.1:23500
 - **Unity 6 URP:** copy `TrysacSampler/` into `Assets/`; the editor importer sets collisions, LOD
   groups and the palette material; *Trysac → Build Sampler Prefabs*.
 - **Unreal 5:** run `import_trysac_sampler.py` from the editor (FBX + LODs + UCX, Nanite off).
-Unity and Unreal importers are written but not yet verified in those engines (see the handoff).
+Both importers are verified in Unity 6000.3 (URP) and Unreal Engine 5.8 (`evidence/2027-01-01/`).
+The published zips up to v1.0.4 still carry the earlier importers; use `engines/` from `main` until
+the next release.
 
 ## How it is built
 ```mermaid
@@ -113,4 +117,5 @@ make ci      # ruff, pytest (230), build 192 variants, compose, validate, releas
              # gallery checks and tests, devlog, gitleaks, audit (about 1.5 min once set up)
 ```
 
-Result on 2026-12-16 (Windows, main PC): all steps ok. Unity 6 and Unreal 5.8 imports are not covered (needs the engines).
+Result on 2026-12-16 (Windows, main PC): all steps ok. Unity 6 and Unreal 5.8 imports are not part
+of this check (they need the engines); they were verified by hand on 2027-01-01.

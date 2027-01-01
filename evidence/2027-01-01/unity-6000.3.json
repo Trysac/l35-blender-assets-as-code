@@ -1,0 +1,24 @@
+{
+  "engine": "Unity 6000.3.27f1",
+  "pipeline": "URP",
+  "date": "2027-01-01",
+  "models": 192,
+  "checks": {
+    "root_rotation_identity": 192,
+    "axes_ok": 192,
+    "size_ok": 192,
+    "lods_ok": 192,
+    "triangles_ok": 192,
+    "one_convex_collider": 192,
+    "palette_material_urp_lit": 192,
+    "town_placements_ok": "205/205"
+  },
+  "before_fix": {
+    "town_placements_ok": "5/205",
+    "material_shader": "Standard (pink in URP)"
+  },
+  "known_limits": [
+    "SM_NAT_terrain_ramp_a LOD0 (glb) has 2 zero-area triangles in the side skirt; they draw nothing and come from collinear skirt vertices in the generator.",
+    "23 assets use a 16-vertex capsule hull as collision; it can stand up to 1.13 m away from the visible surface (SM_NAT_rock_large_c). This is the source design, not an import error."
+  ]
+}

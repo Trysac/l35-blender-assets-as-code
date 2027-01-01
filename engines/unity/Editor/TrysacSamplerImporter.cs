@@ -3,15 +3,16 @@
 //   - keeps scale 1 (the FBX are in metres), disables imported cameras/lights and animation;
 //   - turns UCX_* children into MeshColliders (convex) and hides their renderers;
 //   - lets Unity build the LODGroup from the _LOD0/_LOD1/_LOD2 mesh names;
-//   - assigns one shared URP Lit material using Textures/T_Palette_256.png (point filtering).
+//   - assigns one shared material (URP Lit, or Standard without a render pipeline) using Textures/T_Palette_256.png (point filtering).
 // Menu "Trysac/Build Sampler Prefabs" saves one prefab per variant under Prefabs/.
 // Menu "Trysac/Build Sample Scene From JSON..." places prefabs from Scenes/*.scene.json
-// (Blender Z-up (x, y, z) -> Unity Y-up (x, z, y) with rotation about Y = -rot_z).
-// NOTE: written for Unity 6 URP; not yet verified in a real Unity project (needs-miguel).
+// (Blender Z-up (x, y, z) -> Unity Y-up (-x, z, -y), the axes Unity gives the imported FBX,
+// with rotation about Y = -rot_z).
 #if UNITY_EDITOR
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Trysac.Sampler.Editor
 {
@@ -69,19 +70,42 @@ namespace Trysac.Sampler.Editor
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat != null) return mat;
             Directory.CreateDirectory(Root + "/Materials");
-            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
-            mat = new Material(shader) { name = "M_TrysacPalette" };
-            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/T_Palette_256.png");
-            mat.SetTexture("_BaseMap", tex);
-            mat.mainTexture = tex;
-            mat.SetFloat("_Smoothness", 0f);
+            mat = new Material(PipelineShader()) { name = "M_TrysacPalette" };
+            SetUp(mat);
             AssetDatabase.CreateAsset(mat, path);
             return mat;
         }
 
-        [MenuItem("Trysac/Build Sampler Prefabs")]
-        static void BuildPrefabs()
+        static Shader PipelineShader()
         {
+            var urp = GraphicsSettings.currentRenderPipeline != null
+                ? Shader.Find("Universal Render Pipeline/Lit") : null;
+            return urp != null ? urp : Shader.Find("Standard");
+        }
+
+        static void SetUp(Material mat)
+        {
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Textures/T_Palette_256.png");
+            if (mat.HasProperty("_BaseMap")) mat.SetTexture("_BaseMap", tex);
+            if (mat.HasProperty("_MainTex")) mat.SetTexture("_MainTex", tex);
+            if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness", 0f);
+            if (mat.HasProperty("_Glossiness")) mat.SetFloat("_Glossiness", 0f);
+        }
+
+        // The first import can run before the pipeline's shader or the palette is ready,
+        // and a project can change pipeline later: the menu commands set the material again.
+        static void RefreshMaterial()
+        {
+            var mat = PaletteMaterial();
+            mat.shader = PipelineShader();
+            SetUp(mat);
+            EditorUtility.SetDirty(mat);
+        }
+
+        [MenuItem("Trysac/Build Sampler Prefabs")]
+        public static void BuildPrefabs()
+        {
+            RefreshMaterial();
             Directory.CreateDirectory(Root + "/Prefabs");
             foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { Root + "/Models" }))
             {
@@ -101,17 +125,27 @@ namespace Trysac.Sampler.Editor
         static void BuildScene()
         {
             var file = EditorUtility.OpenFilePanel("scene.json", Root + "/Scenes", "json");
-            if (string.IsNullOrEmpty(file)) return;
+            if (!string.IsNullOrEmpty(file)) BuildSceneFrom(file);
+        }
+
+        public static GameObject BuildSceneFrom(string file)
+        {
+            RefreshMaterial();
             var doc = JsonUtility.FromJson<SceneDoc>(File.ReadAllText(file));
             var parent = new GameObject(doc.scene);
             foreach (var p in doc.placements)
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{Root}/Prefabs/SM_{p.asset}_{p.variant}.prefab");
-                if (prefab == null) continue;
+                if (prefab == null)
+                {
+                    Debug.LogWarning($"No prefab for SM_{p.asset}_{p.variant}: run Trysac/Build Sampler Prefabs first.");
+                    continue;
+                }
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent.transform);
-                go.transform.position = new Vector3(p.x, p.z, p.y);
+                go.transform.position = new Vector3(-p.x, p.z, -p.y);
                 go.transform.rotation = Quaternion.Euler(0f, -p.rot_z, 0f);
             }
+            return parent;
         }
     }
 }

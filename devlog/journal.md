@@ -29,3 +29,9 @@
   in `docs/reviews/`, deviations in ADR-0013, new needs-miguel rows (latest Blender, Resonar
   payload, Unreal Data Asset).
 - v1.0.3: Cloudflare Web Analytics enabled (cookieless, Miguel's decision). `site/public/_headers` allows the injected beacon (`script-src https://static.cloudflareinsights.com`) and its reports (`connect-src https://cloudflareinsights.com`). `node tools/task.mjs ci` green (13/13, 233 tests). A local site rebuild differed from the released gallery (`assets/scenes/forest.webp`), so the released v1.0.2 `site/dist` was redeployed with only `_headers` replaced.
+
+## 2027-01-01
+- Unity 6000.3.27f1 and Unreal Engine 5.8.4 import verified in real projects; both importers fixed
+  (192/192 models, 205/205 placements each). Lesson: an importer written only from the API docs is not
+  evidence; measure position, axes, collision and material inside the engine. In Unreal 5.8,
+  `auto_generate_collision=False` also drops the `UCX_` hull, and `combine_meshes=True` merges LODs.
