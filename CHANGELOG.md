@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased]
+Engine importers and one gallery build dependency. Models and hashes unchanged.
+### Fixed
+- Unity importer: sample scenes placed objects with the wrong axes (5 of 205 right in `town`), and the
+  material used the built-in shader under URP.
+- Unreal importer: LODs and collision hull were merged into LOD 0 in 78 models, no model had collision,
+  and the palette material was not created. Running it twice no longer adds a material slot.
+- Gallery tooling: `ws` pinned to 8.23.4 (GHSA-25qv-j4h4-x525, GHSA-8862-65x6-997w).
+### Added
+- Evidence of both imports in real engines (`evidence/2027-01-01/`).
+### Known limits
+- `SM_NAT_terrain_ramp_a` LOD0 has two zero-area triangles in its side skirt (invisible).
+- The capsule hull of 23 assets can stand up to 1.13 m away from the visible surface.
+
 ## [1.0.3] — 2026-11-22
 Gallery CSP only. Assets, scripts and hashes unchanged.
 ### Fixed

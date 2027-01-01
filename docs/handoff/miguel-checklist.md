@@ -4,7 +4,6 @@
 
 ## Falta (Miguel)
 - [ ] Revisión de estilo de 10 capturas aleatorias (objetivo >= 4/5) y referencias de silueta — `odd/tasks/b5-release.md` T5, T6 — juicio visual de Miguel
-- [ ] Importar en Unity 6 URP y Unreal 5.8 — `odd/tasks/b4-engines.md` T3, T4 — requiere los motores, que no están en este PC
 - [ ] Cloudflare token y dominio para la galería — `make deploy` con `CLOUDFLARE_*` y `PORTFOLIO_DOMAIN` — credenciales y dominio de Miguel
 - [ ] Fichas de tienda (itch.io, Fab, Asset Store) — `odd/tasks/b5-release.md` T7 — cuentas de Miguel
 - [ ] Última Blender estable, payload de Resonar y plantilla Data Asset de Unreal — `odd/tasks/b5-release.md` T8, T10 — requiere Blender más nuevo y Unreal
@@ -28,11 +27,11 @@
 5. Repository visibility: stays private by your rule ([ADR-0005](../adr/0005-licences-and-visibility.md)).
 
 ## Engines
-6. **Unity 6 URP import** on the engine runner: new URP project, copy `TrysacSampler/` from
+6. **Done 2027-01-01** (`evidence/2027-01-01/unity-6000.3.json`). **Unity 6 URP import**: new URP project, copy `TrysacSampler/` from
    `dist/release/TrysacLowPolySampler_1.0.0_unity.zip` into `Assets/`, run *Trysac → Build Sampler
    Prefabs* and *Build Sample Scene From JSON...* with `town.scene.json`. Verify: no console
    errors, 192 prefabs, the town scene matches `docs/img/scene-town.webp`.
-7. **Unreal 5.8 import**: run `import_trysac_sampler.py` from the unreal zip. Verify: 192 static
+7. **Done 2027-01-01** (`evidence/2027-01-01/unreal-5.8.json`). **Unreal 5.8 import**: run `import_trysac_sampler.py` from the unreal zip. Verify: 192 static
    meshes with LODs and collision, town spawned.
 
 ## Accounts and deploy
